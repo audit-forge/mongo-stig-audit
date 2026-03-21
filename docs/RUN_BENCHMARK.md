@@ -156,10 +156,10 @@ python audit.py --mode docker --container my-mongo \
 | MITRE_D3FEND    | MITRE D3FEND technique IDs                       |
 | Remediation     | Steps to address the finding                     |
 | References      | Reference URLs (semicolon-separated)             |
-| CVE_ID          | CVE identifiers if applicable                    |
-| KEV_Score       | CISA KEV priority if applicable                  |
-| CVE_Remediation | CVE-specific remediation steps                   |
-| Local_Path      | Path to the binary being assessed                |
+| CVE_ID          | `not_scanned`, `not_applicable`, or populated CVE identifiers |
+| KEV_Score       | `not_scanned`, `not_applicable`, or KEV priority indicator |
+| CVE_Remediation | `not_scanned`, `not_applicable`, or CVE-specific remediation |
+| Local_Path      | Real binary path when known, otherwise a scope hint |
 
 ### Evidence bundle (zip)
 

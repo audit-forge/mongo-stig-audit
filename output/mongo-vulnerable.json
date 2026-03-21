@@ -1,0 +1,1865 @@
+{
+  "schema_version": "2026-03-19",
+  "tool": {
+    "name": "mongo-stig-audit",
+    "version": "0.1.0-draft"
+  },
+  "target": {
+    "mode": "docker",
+    "namespace": null,
+    "container": "mongo-vulnerable",
+    "pod": null,
+    "host": null,
+    "port": null,
+    "username": null,
+    "auth_db": "admin",
+    "tls": false,
+    "display_name": "mongo-vulnerable",
+    "timestamp": "2026-03-21T01:01:05.627841+00:00",
+    "connected": true,
+    "last_error": null
+  },
+  "summary": {
+    "status_counts": {
+      "FAIL": 7,
+      "PASS": 8,
+      "SKIP": 3,
+      "WARN": 12
+    },
+    "severity_counts": {
+      "CRITICAL": 9,
+      "HIGH": 10,
+      "MEDIUM": 5,
+      "LOW": 3,
+      "INFO": 3
+    },
+    "actionable_findings": 19,
+    "risk_posture": "HIGH RISK"
+  },
+  "snapshot": {
+    "cmd_line_opts": {
+      "_raw": "{\n\t\"argv\" : [\n\t\t\"mongod\",\n\t\t\"--bind_ip_all\"\n\t],\n\t\"parsed\" : {\n\t\t\"net\" : {\n\t\t\t\"bindIpAll\" : true\n\t\t}\n\t},\n\t\"ok\" : 1\n}",
+      "_returncode": 0
+    },
+    "server_status": {
+      "_raw": "{\n\t\"host\" : \"4696769942f0\",\n\t\"version\" : \"4.0.0\",\n\t\"process\" : \"mongod\",\n\t\"pid\" : NumberLong(1),\n\t\"uptime\" : 58896,\n\t\"uptimeMillis\" : NumberLong(58895354),\n\t\"uptimeEstimate\" : NumberLong(58895),\n\t\"localTime\" : ISODate(\"2026-03-21T01:01:13.003Z\"),\n\t\"asserts\" : {\n\t\t\"regular\" : 0,\n\t\t\"warning\" : 0,\n\t\t\"msg\" : 0,\n\t\t\"user\" : 0,\n\t\t\"rollovers\" : 0\n\t},\n\t\"connections\" : {\n\t\t\"current\" : 1,\n\t\t\"available\" : 818,\n\t\t\"totalCreated\" : 14\n\t},\n\t\"extra_info\" : {\n\t\t\"note\" : \"fields vary by platform\",\n\t\t\"page_faults\" : 0\n\t},\n\t\"freeMonitoring\" : {\n\t\t\"state\" : \"undecided\"\n\t},\n\t\"globalLock\" : {\n\t\t\"totalTime\" : NumberLong(\"58895355000\"),\n\t\t\"currentQueue\" : {\n\t\t\t\"total\" : 0,\n\t\t\t\"readers\" : 0,\n\t\t\t\"writers\" : 0\n\t\t},\n\t\t\"activeClients\" : {\n\t\t\t\"total\" : 12,\n\t\t\t\"readers\" : 0,\n\t\t\t\"writers\" : 0\n\t\t}\n\t},\n\t\"locks\" : {\n\t\t\"Global\" : {\n\t\t\t\"acquireCount\" : {\n\t\t\t\t\"r\" : NumberLong(152670),\n\t\t\t\t\"w\" : NumberLong(1185),\n\t\t\t\t\"W\" : NumberLong(5)\n\t\t\t},\n\t\t\t\"acquireWaitCount\" : {\n\t\t\t\t\"r\" : NumberLong(1)\n\t\t\t},\n\t\t\t\"timeAcquiringMicros\" : {\n\t\t\t\t\"r\" : NumberLong(13)\n\t\t\t}\n\t\t},\n\t\t\"Database\" : {\n\t\t\t\"acquireCount\" : {\n\t\t\t\t\"r\" : NumberLong(46296),\n\t\t\t\t\"w\" : NumberLong(981),\n\t\t\t\t\"R\" : NumberLong(2),\n\t\t\t\t\"W\" : NumberLong(204)\n\t\t\t}\n\t\t},\n\t\t\"Collection\" : {\n\t\t\t\"acquireCount\" : {\n\t\t\t\t\"r\" : NumberLong(46296),\n\t\t\t\t\"w\" : NumberLong(983)\n\t\t\t}\n\t\t}\n\t},\n\t\"logicalSessionRecordCache\" : {\n\t\t\"activeSessionsCount\" : 0,\n\t\t\"sessionsCollectionJobCount\" : 197,\n\t\t\"lastSessionsCollectionJobDurationMillis\" : 0,\n\t\t\"lastSessionsCollectionJobTimestamp\" : ISODate(\"2026-03-21T00:59:38.015Z\"),\n\t\t\"lastSessionsCollectionJobEntriesRefreshed\" : 0,\n\t\t\"lastSessionsCollectionJobEntriesEnded\" : 0,\n\t\t\"lastSessionsCollectionJobCursorsClosed\" : 0,\n\t\t\"transactionReaperJobCount\" : 0,\n\t\t\"lastTransactionReaperJobDurationMillis\" : 0,\n\t\t\"lastTransactionReaperJobTimestamp\" : ISODate(\"2026-03-20T08:39:37.675Z\"),\n\t\t\"lastTransactionReaperJobEntriesCleanedUp\" : 0\n\t},\n\t\"network\" : {\n\t\t\"bytesIn\" : NumberLong(6308),\n\t\t\"bytesOut\" : NumberLong(24919),\n\t\t\"physicalBytesIn\" : NumberLong(6308),\n\t\t\"physicalBytesOut\" : NumberLong(24919),\n\t\t\"numRequests\" : NumberLong(56),\n\t\t\"compression\" : {\n\t\t\t\"snappy\" : {\n\t\t\t\t\"compressor\" : {\n\t\t\t\t\t\"bytesIn\" : NumberLong(0),\n\t\t\t\t\t\"bytesOut\" : NumberLong(0)\n\t\t\t\t},\n\t\t\t\t\"decompressor\" : {\n\t\t\t\t\t\"bytesIn\" : NumberLong(0),\n\t\t\t\t\t\"bytesOut\" : NumberLong(0)\n\t\t\t\t}\n\t\t\t}\n\t\t},\n\t\t\"serviceExecutorTaskStats\" : {\n\t\t\t\"executor\" : \"passthrough\",\n\t\t\t\"threadsRunning\" : 1\n\t\t}\n\t},\n\t\"opLatencies\" : {\n\t\t\"reads\" : {\n\t\t\t\"latency\" : NumberLong(0),\n\t\t\t\"ops\" : NumberLong(0)\n\t\t},\n\t\t\"writes\" : {\n\t\t\t\"latency\" : NumberLong(0),\n\t\t\t\"ops\" : NumberLong(0)\n\t\t},\n\t\t\"commands\" : {\n\t\t\t\"latency\" : NumberLong(36609),\n\t\t\t\"ops\" : NumberLong(55)\n\t\t}\n\t},\n\t\"opcounters\" : {\n\t\t\"insert\" : 0,\n\t\t\"query\" : 1,\n\t\t\"update\" : 0,\n\t\t\"delete\" : 0,\n\t\t\"getmore\" : 0,\n\t\t\"command\" : 253\n\t},\n\t\"opcountersRepl\" : {\n\t\t\"insert\" : 0,\n\t\t\"query\" : 0,\n\t\t\"update\" : 0,\n\t\t\"delete\" : 0,\n\t\t\"getmore\" : 0,\n\t\t\"command\" : 0\n\t},\n\t\"storageEngine\" : {\n\t\t\"name\" : \"wiredTiger\",\n\t\t\"supportsCommittedReads\" : true,\n\t\t\"supportsSnapshotReadConcern\" : true,\n\t\t\"readOnly\" : false,\n\t\t\"persistent\" : true\n\t},\n\t\"tcmalloc\" : {\n\t\t\"generic\" : {\n\t\t\t\"current_allocated_bytes\" : 71563760,\n\t\t\t\"heap_size\" : 78508032\n\t\t},\n\t\t\"tcmalloc\" : {\n\t\t\t\"pageheap_free_bytes\" : 5328896,\n\t\t\t\"pageheap_unmapped_bytes\" : 57344,\n\t\t\t\"max_total_thread_cache_bytes\" : 511705088,\n\t\t\t\"current_total_thread_cache_bytes\" : 644944,\n\t\t\t\"total_free_bytes\" : 1558032,\n\t\t\t\"central_cache_free_bytes\" : 219584,\n\t\t\t\"transfer_cache_free_bytes\" : 693504,\n\t\t\t\"thread_cache_free_bytes\" : 644944,\n\t\t\t\"aggressive_memory_decommit\" : 0,\n\t\t\t\"pageheap_committed_bytes\" : 78450688,\n\t\t\t\"pageheap_scavenge_count\" : 60,\n\t\t\t\"pageheap_commit_count\" : 213,\n\t\t\t\"pageheap_total_commit_bytes\" : 104460288,\n\t\t\t\"pageheap_decommit_count\" : 60,\n\t\t\t\"pageheap_total_decommit_bytes\" : 26009600,\n\t\t\t\"pageheap_reserve_count\" : 48,\n\t\t\t\"pageheap_total_reserve_bytes\" : 78508032,\n\t\t\t\"spinlock_total_delay_ns\" : 841589,\n\t\t\t\"formattedString\" : \"------------------------------------------------\\nMALLOC:       71564336 (   68.2 MiB) Bytes in use by application\\nMALLOC: +      5328896 (    5.1 MiB) Bytes in page heap freelist\\nMALLOC: +       219584 (    0.2 MiB) Bytes in central cache freelist\\nMALLOC: +       693504 (    0.7 MiB) Bytes in transfer cache freelist\\nMALLOC: +       644368 (    0.6 MiB) Bytes in thread cache freelists\\nMALLOC: +      6316288 (    6.0 MiB) Bytes in malloc metadata\\nMALLOC:   ------------\\nMALLOC: =     84766976 (   80.8 MiB) Actual memory used (physical + swap)\\nMALLOC: +        57344 (    0.1 MiB) Bytes released to OS (aka unmapped)\\nMALLOC:   ------------\\nMALLOC: =     84824320 (   80.9 MiB) Virtual address space used\\nMALLOC:\\nMALLOC:            652              Spans in use\\nMALLOC:             20              Thread heaps in use\\nMALLOC:           4096              Tcmalloc page size\\n------------------------------------------------\\nCall ReleaseFreeMemory() to release freelist memory to the OS (via madvise()).\\nBytes released to the OS take up virtual address space but no physical memory.\\n\"\n\t\t}\n\t},\n\t\"transactions\" : {\n\t\t\"retriedCommandsCount\" : NumberLong(0),\n\t\t\"retriedStatementsCount\" : NumberLong(0),\n\t\t\"transactionsCollectionWriteCount\" : NumberLong(0)\n\t},\n\t\"wiredTiger\" : {\n\t\t\"uri\" : \"statistics:\",\n\t\t\"LSM\" : {\n\t\t\t\"application work units currently queued\" : 0,\n\t\t\t\"merge work units currently queued\" : 0,\n\t\t\t\"rows merged in an LSM tree\" : 0,\n\t\t\t\"sleep for LSM checkpoint throttle\" : 0,\n\t\t\t\"sleep for LSM merge throttle\" : 0,\n\t\t\t\"switch work units currently queued\" : 0,\n\t\t\t\"tree maintenance operations discarded\" : 0,\n\t\t\t\"tree maintenance operations executed\" : 0,\n\t\t\t\"tree maintenance operations scheduled\" : 0,\n\t\t\t\"tree queue hit maximum\" : 0\n\t\t},\n\t\t\"async\" : {\n\t\t\t\"current work queue length\" : 0,\n\t\t\t\"maximum work queue length\" : 0,\n\t\t\t\"number of allocation state races\" : 0,\n\t\t\t\"number of flush calls\" : 0,\n\t\t\t\"number of operation slots viewed for allocation\" : 0,\n\t\t\t\"number of times operation allocation failed\" : 0,\n\t\t\t\"number of times worker found no work\" : 0,\n\t\t\t\"total allocations\" : 0,\n\t\t\t\"total compact calls\" : 0,\n\t\t\t\"total insert calls\" : 0,\n\t\t\t\"total remove calls\" : 0,\n\t\t\t\"total search calls\" : 0,\n\t\t\t\"total update calls\" : 0\n\t\t},\n\t\t\"block-manager\" : {\n\t\t\t\"blocks pre-loaded\" : 0,\n\t\t\t\"blocks read\" : 1,\n\t\t\t\"blocks written\" : 25,\n\t\t\t\"bytes read\" : 4096,\n\t\t\t\"bytes written\" : 126976,\n\t\t\t\"bytes written for checkpoint\" : 126976,\n\t\t\t\"mapped blocks read\" : 0,\n\t\t\t\"mapped bytes read\" : 0\n\t\t},\n\t\t\"cache\" : {\n\t\t\t\"application threads page read from disk to cache count\" : 0,\n\t\t\t\"application threads page read from disk to cache time (usecs)\" : 0,\n\t\t\t\"application threads page write from cache to disk count\" : 16,\n\t\t\t\"application threads page write from cache to disk time (usecs)\" : 1678,\n\t\t\t\"bytes belonging to page images in the cache\" : 0,\n\t\t\t\"bytes belonging to the lookaside table in the cache\" : 182,\n\t\t\t\"bytes currently in the cache\" : 38401,\n\t\t\t\"bytes not belonging to page images in the cache\" : 38401,\n\t\t\t\"bytes read into cache\" : 0,\n\t\t\t\"bytes written from cache\" : 29783,\n\t\t\t\"checkpoint blocked page eviction\" : 0,\n\t\t\t\"eviction calls to get a page\" : 571,\n\t\t\t\"eviction calls to get a page found queue empty\" : 571,\n\t\t\t\"eviction calls to get a page found queue empty after locking\" : 0,\n\t\t\t\"eviction currently operating in aggressive mode\" : 0,\n\t\t\t\"eviction empty score\" : 0,\n\t\t\t\"eviction passes of a file\" : 0,\n\t\t\t\"eviction server candidate queue empty when topping up\" : 0,\n\t\t\t\"eviction server candidate queue not empty when topping up\" : 0,\n\t\t\t\"eviction server evicting pages\" : 0,\n\t\t\t\"eviction server slept, because we did not make progress with eviction\" : 0,\n\t\t\t\"eviction server unable to reach eviction goal\" : 0,\n\t\t\t\"eviction state\" : 32,\n\t\t\t\"eviction walk target pages histogram - 0-9\" : 0,\n\t\t\t\"eviction walk target pages histogram - 10-31\" : 0,\n\t\t\t\"eviction walk target pages histogram - 128 and higher\" : 0,\n\t\t\t\"eviction walk target pages histogram - 32-63\" : 0,\n\t\t\t\"eviction walk target pages histogram - 64-128\" : 0,\n\t\t\t\"eviction walks abandoned\" : 0,\n\t\t\t\"eviction walks gave up because they restarted their walk twice\" : 0,\n\t\t\t\"eviction walks gave up because they saw too many pages and found no candidates\" : 0,\n\t\t\t\"eviction walks gave up because they saw too many pages and found too few candidates\" : 0,\n\t\t\t\"eviction walks reached end of tree\" : 0,\n\t\t\t\"eviction walks started from root of tree\" : 0,\n\t\t\t\"eviction walks started from saved location in tree\" : 0,\n\t\t\t\"eviction worker thread active\" : 4,\n\t\t\t\"eviction worker thread created\" : 0,\n\t\t\t\"eviction worker thread evicting pages\" : 0,\n\t\t\t\"eviction worker thread removed\" : 0,\n\t\t\t\"eviction worker thread stable number\" : 0,\n\t\t\t\"failed eviction of pages that exceeded the in-memory maximum count\" : 0,\n\t\t\t\"failed eviction of pages that exceeded the in-memory maximum time (usecs)\" : 0,\n\t\t\t\"files with active eviction walks\" : 0,\n\t\t\t\"files with new eviction walks started\" : 0,\n\t\t\t\"force re-tuning of eviction workers once in a while\" : 0,\n\t\t\t\"hazard pointer blocked page eviction\" : 0,\n\t\t\t\"hazard pointer check calls\" : 0,\n\t\t\t\"hazard pointer check entries walked\" : 0,\n\t\t\t\"hazard pointer maximum array length\" : 0,\n\t\t\t\"in-memory page passed criteria to be split\" : 0,\n\t\t\t\"in-memory page splits\" : 0,\n\t\t\t\"internal pages evicted\" : 0,\n\t\t\t\"internal pages split during eviction\" : 0,\n\t\t\t\"leaf pages split during eviction\" : 0,\n\t\t\t\"lookaside score\" : 0,\n\t\t\t\"lookaside table entries\" : 0,\n\t\t\t\"lookaside table insert calls\" : 0,\n\t\t\t\"lookaside table remove calls\" : 0,\n\t\t\t\"maximum bytes configured\" : 1509949440,\n\t\t\t\"maximum page size at eviction\" : 0,\n\t\t\t\"modified pages evicted\" : 2,\n\t\t\t\"modified pages evicted by application threads\" : 0,\n\t\t\t\"overflow pages read into cache\" : 0,\n\t\t\t\"page split during eviction deepened the tree\" : 0,\n\t\t\t\"page written requiring lookaside records\" : 0,\n\t\t\t\"pages currently held in the cache\" : 18,\n\t\t\t\"pages evicted because they exceeded the in-memory maximum count\" : 0,\n\t\t\t\"pages evicted because they exceeded the in-memory maximum time (usecs)\" : 0,\n\t\t\t\"pages evicted because they had chains of deleted items count\" : 0,\n\t\t\t\"pages evicted because they had chains of deleted items time (usecs)\" : 0,\n\t\t\t\"pages evicted by application threads\" : 0,\n\t\t\t\"pages queued for eviction\" : 0,\n\t\t\t\"pages queued for urgent eviction\" : 0,\n\t\t\t\"pages queued for urgent eviction during walk\" : 0,\n\t\t\t\"pages read into cache\" : 0,\n\t\t\t\"pages read into cache after truncate\" : 8,\n\t\t\t\"pages read into cache after truncate in prepare state\" : 0,\n\t\t\t\"pages read into cache requiring lookaside entries\" : 0,\n\t\t\t\"pages read into cache requiring lookaside for checkpoint\" : 0,\n\t\t\t\"pages read into cache skipping older lookaside entries\" : 0,\n\t\t\t\"pages read into cache with skipped lookaside entries needed later\" : 0,\n\t\t\t\"pages read into cache with skipped lookaside entries needed later by checkpoint\" : 0,\n\t\t\t\"pages requested from the cache\" : 21899,\n\t\t\t\"pages seen by eviction walk\" : 0,\n\t\t\t\"pages selected for eviction unable to be evicted\" : 0,\n\t\t\t\"pages walked for eviction\" : 0,\n\t\t\t\"pages written from cache\" : 16,\n\t\t\t\"pages written requiring in-memory restoration\" : 0,\n\t\t\t\"percentage overhead\" : 8,\n\t\t\t\"tracked bytes belonging to internal pages in the cache\" : 3482,\n\t\t\t\"tracked bytes belonging to leaf pages in the cache\" : 34919,\n\t\t\t\"tracked dirty bytes in the cache\" : 0,\n\t\t\t\"tracked dirty pages in the cache\" : 0,\n\t\t\t\"unmodified pages evicted\" : 0\n\t\t},\n\t\t\"connection\" : {\n\t\t\t\"auto adjusting condition resets\" : 4023,\n\t\t\t\"auto adjusting condition wait calls\" : 361209,\n\t\t\t\"detected system time went backwards\" : 0,\n\t\t\t\"files currently open\" : 13,\n\t\t\t\"memory allocations\" : 888845,\n\t\t\t\"memory frees\" : 887884,\n\t\t\t\"memory re-allocations\" : 236833,\n\t\t\t\"pthread mutex condition wait calls\" : 958645,\n\t\t\t\"pthread mutex shared lock read-lock calls\" : 404514,\n\t\t\t\"pthread mutex shared lock write-lock calls\" : 61340,\n\t\t\t\"total fsync I/Os\" : 2016,\n\t\t\t\"total read I/Os\" : 1006,\n\t\t\t\"total write I/Os\" : 1045\n\t\t},\n\t\t\"cursor\" : {\n\t\t\t\"cursor create calls\" : 63,\n\t\t\t\"cursor insert calls\" : 57,\n\t\t\t\"cursor modify calls\" : 0,\n\t\t\t\"cursor next calls\" : 1004,\n\t\t\t\"cursor prev calls\" : 986,\n\t\t\t\"cursor remove calls\" : 0,\n\t\t\t\"cursor reserve calls\" : 0,\n\t\t\t\"cursor reset calls\" : 22880,\n\t\t\t\"cursor restarted searches\" : 0,\n\t\t\t\"cursor search calls\" : 12032,\n\t\t\t\"cursor search near calls\" : 991,\n\t\t\t\"cursor sweep buckets\" : 358932,\n\t\t\t\"cursor sweep cursors closed\" : 0,\n\t\t\t\"cursor sweep cursors examined\" : 3036,\n\t\t\t\"cursor sweeps\" : 59822,\n\t\t\t\"cursor update calls\" : 0,\n\t\t\t\"cursors cached on close\" : 1971,\n\t\t\t\"cursors reused from cache\" : 1959,\n\t\t\t\"truncate calls\" : 0\n\t\t},\n\t\t\"data-handle\" : {\n\t\t\t\"connection data handles currently active\" : 19,\n\t\t\t\"connection sweep candidate became referenced\" : 0,\n\t\t\t\"connection sweep dhandles closed\" : 0,\n\t\t\t\"connection sweep dhandles removed from hash list\" : 2,\n\t\t\t\"connection sweep time-of-death sets\" : 1980,\n\t\t\t\"connection sweeps\" : 29379,\n\t\t\t\"session dhandles swept\" : 1,\n\t\t\t\"session sweep attempts\" : 39\n\t\t},\n\t\t\"lock\" : {\n\t\t\t\"checkpoint lock acquisitions\" : 989,\n\t\t\t\"checkpoint lock application thread wait time (usecs)\" : 16,\n\t\t\t\"checkpoint lock internal thread wait time (usecs)\" : 0,\n\t\t\t\"commit timestamp queue lock application thread time waiting for the dhandle lock (usecs)\" : 0,\n\t\t\t\"commit timestamp queue lock internal thread time waiting for the dhandle lock (usecs)\" : 0,\n\t\t\t\"commit timestamp queue read lock acquisitions\" : 0,\n\t\t\t\"commit timestamp queue write lock acquisitions\" : 0,\n\t\t\t\"dhandle lock application thread time waiting for the dhandle lock (usecs)\" : 0,\n\t\t\t\"dhandle lock internal thread time waiting for the dhandle lock (usecs)\" : 0,\n\t\t\t\"dhandle read lock acquisitions\" : 243435,\n\t\t\t\"dhandle write lock acquisitions\" : 31,\n\t\t\t\"metadata lock acquisitions\" : 981,\n\t\t\t\"metadata lock application thread wait time (usecs)\" : 0,\n\t\t\t\"metadata lock internal thread wait time (usecs)\" : 0,\n\t\t\t\"read timestamp queue lock application thread time waiting for the dhandle lock (usecs)\" : 0,\n\t\t\t\"read timestamp queue lock internal thread time waiting for the dhandle lock (usecs)\" : 0,\n\t\t\t\"read timestamp queue read lock acquisitions\" : 0,\n\t\t\t\"read timestamp queue write lock acquisitions\" : 0,\n\t\t\t\"schema lock acquisitions\" : 1010,\n\t\t\t\"schema lock application thread wait time (usecs)\" : 113,\n\t\t\t\"schema lock internal thread wait time (usecs)\" : 0,\n\t\t\t\"table lock application thread time waiting for the table lock (usecs)\" : 0,\n\t\t\t\"table lock internal thread time waiting for the table lock (usecs)\" : 0,\n\t\t\t\"table read lock acquisitions\" : 0,\n\t\t\t\"table write lock acquisitions\" : 10,\n\t\t\t\"txn global lock application thread time waiting for the dhandle lock (usecs)\" : 2016,\n\t\t\t\"txn global lock internal thread time waiting for the dhandle lock (usecs)\" : 0,\n\t\t\t\"txn global read lock acquisitions\" : 1022,\n\t\t\t\"txn global write lock acquisitions\" : 1975\n\t\t},\n\t\t\"log\" : {\n\t\t\t\"busy returns attempting to switch slots\" : 1,\n\t\t\t\"force archive time sleeping (usecs)\" : 0,\n\t\t\t\"log bytes of payload data\" : 35706,\n\t\t\t\"log bytes written\" : 147712,\n\t\t\t\"log files manually zero-filled\" : 0,\n\t\t\t\"log flush operations\" : 567494,\n\t\t\t\"log force write operations\" : 626576,\n\t\t\t\"log force write operations skipped\" : 625595,\n\t\t\t\"log records compressed\" : 21,\n\t\t\t\"log records not compressed\" : 14,\n\t\t\t\"log records too small to compress\" : 1007,\n\t\t\t\"log release advances write LSN\" : 21,\n\t\t\t\"log scan operations\" : 0,\n\t\t\t\"log scan records requiring two reads\" : 0,\n\t\t\t\"log server thread advances write LSN\" : 981,\n\t\t\t\"log server thread write LSN walk skipped\" : 63702,\n\t\t\t\"log sync operations\" : 1002,\n\t\t\t\"log sync time duration (usecs)\" : 1448424,\n\t\t\t\"log sync_dir operations\" : 1,\n\t\t\t\"log sync_dir time duration (usecs)\" : 228,\n\t\t\t\"log write operations\" : 1042,\n\t\t\t\"logging bytes consolidated\" : 147200,\n\t\t\t\"maximum log file size\" : 104857600,\n\t\t\t\"number of pre-allocated log files to create\" : 2,\n\t\t\t\"pre-allocated log files not ready and missed\" : 1,\n\t\t\t\"pre-allocated log files prepared\" : 2,\n\t\t\t\"pre-allocated log files used\" : 0,\n\t\t\t\"records processed by log scan\" : 0,\n\t\t\t\"slot close lost race\" : 0,\n\t\t\t\"slot close unbuffered waits\" : 0,\n\t\t\t\"slot closures\" : 1002,\n\t\t\t\"slot join atomic update races\" : 0,\n\t\t\t\"slot join calls atomic updates raced\" : 0,\n\t\t\t\"slot join calls did not yield\" : 1042,\n\t\t\t\"slot join calls found active slot closed\" : 0,\n\t\t\t\"slot join calls slept\" : 0,\n\t\t\t\"slot join calls yielded\" : 0,\n\t\t\t\"slot join found active slot closed\" : 0,\n\t\t\t\"slot joins yield time (usecs)\" : 0,\n\t\t\t\"slot transitions unable to find free slot\" : 0,\n\t\t\t\"slot unbuffered writes\" : 0,\n\t\t\t\"total in-memory size of compressed records\" : 24767,\n\t\t\t\"total log buffer size\" : 33554432,\n\t\t\t\"total size of compressed records\" : 13493,\n\t\t\t\"written slots coalesced\" : 0,\n\t\t\t\"yields waiting for previous log file close\" : 0\n\t\t},\n\t\t\"perf\" : {\n\t\t\t\"file system read latency histogram (bucket 1) - 10-49ms\" : 0,\n\t\t\t\"file system read latency histogram (bucket 2) - 50-99ms\" : 0,\n\t\t\t\"file system read latency histogram (bucket 3) - 100-249ms\" : 0,\n\t\t\t\"file system read latency histogram (bucket 4) - 250-499ms\" : 0,\n\t\t\t\"file system read latency histogram (bucket 5) - 500-999ms\" : 0,\n\t\t\t\"file system read latency histogram (bucket 6) - 1000ms+\" : 0,\n\t\t\t\"file system write latency histogram (bucket 1) - 10-49ms\" : 0,\n\t\t\t\"file system write latency histogram (bucket 2) - 50-99ms\" : 0,\n\t\t\t\"file system write latency histogram (bucket 3) - 100-249ms\" : 0,\n\t\t\t\"file system write latency histogram (bucket 4) - 250-499ms\" : 0,\n\t\t\t\"file system write latency histogram (bucket 5) - 500-999ms\" : 0,\n\t\t\t\"file system write latency histogram (bucket 6) - 1000ms+\" : 0,\n\t\t\t\"operation read latency histogram (bucket 1) - 100-249us\" : 173,\n\t\t\t\"operation read latency histogram (bucket 2) - 250-499us\" : 5,\n\t\t\t\"operation read latency histogram (bucket 3) - 500-999us\" : 0,\n\t\t\t\"operation read latency histogram (bucket 4) - 1000-9999us\" : 0,\n\t\t\t\"operation read latency histogram (bucket 5) - 10000us+\" : 0,\n\t\t\t\"operation write latency histogram (bucket 1) - 100-249us\" : 0,\n\t\t\t\"operation write latency histogram (bucket 2) - 250-499us\" : 0,\n\t\t\t\"operation write latency histogram (bucket 3) - 500-999us\" : 0,\n\t\t\t\"operation write latency histogram (bucket 4) - 1000-9999us\" : 0,\n\t\t\t\"operation write latency histogram (bucket 5) - 10000us+\" : 0\n\t\t},\n\t\t\"reconciliation\" : {\n\t\t\t\"fast-path pages deleted\" : 0,\n\t\t\t\"page reconciliation calls\" : 17,\n\t\t\t\"page reconciliation calls for eviction\" : 1,\n\t\t\t\"pages deleted\" : 2,\n\t\t\t\"split bytes currently awaiting free\" : 0,\n\t\t\t\"split objects currently awaiting free\" : 0\n\t\t},\n\t\t\"session\" : {\n\t\t\t\"open cursor count\" : 23,\n\t\t\t\"open session count\" : 20,\n\t\t\t\"table alter failed calls\" : 0,\n\t\t\t\"table alter successful calls\" : 8,\n\t\t\t\"table alter unchanged and skipped\" : 24,\n\t\t\t\"table compact failed calls\" : 0,\n\t\t\t\"table compact successful calls\" : 0,\n\t\t\t\"table create failed calls\" : 0,\n\t\t\t\"table create successful calls\" : 9,\n\t\t\t\"table drop failed calls\" : 0,\n\t\t\t\"table drop successful calls\" : 0,\n\t\t\t\"table rebalance failed calls\" : 0,\n\t\t\t\"table rebalance successful calls\" : 0,\n\t\t\t\"table rename failed calls\" : 0,\n\t\t\t\"table rename successful calls\" : 0,\n\t\t\t\"table salvage failed calls\" : 0,\n\t\t\t\"table salvage successful calls\" : 0,\n\t\t\t\"table truncate failed calls\" : 0,\n\t\t\t\"table truncate successful calls\" : 0,\n\t\t\t\"table verify failed calls\" : 0,\n\t\t\t\"table verify successful calls\" : 0\n\t\t},\n\t\t\"thread-state\" : {\n\t\t\t\"active filesystem fsync calls\" : 0,\n\t\t\t\"active filesystem read calls\" : 0,\n\t\t\t\"active filesystem write calls\" : 0\n\t\t},\n\t\t\"thread-yield\" : {\n\t\t\t\"application thread time evicting (usecs)\" : 0,\n\t\t\t\"application thread time waiting for cache (usecs)\" : 0,\n\t\t\t\"connection close blocked waiting for transaction state stabilization\" : 0,\n\t\t\t\"connection close yielded for lsm manager shutdown\" : 0,\n\t\t\t\"data handle lock yielded\" : 0,\n\t\t\t\"get reference for page index and slot time sleeping (usecs)\" : 0,\n\t\t\t\"log server sync yielded for log write\" : 0,\n\t\t\t\"page access yielded due to prepare state change\" : 0,\n\t\t\t\"page acquire busy blocked\" : 0,\n\t\t\t\"page acquire eviction blocked\" : 0,\n\t\t\t\"page acquire locked blocked\" : 0,\n\t\t\t\"page acquire read blocked\" : 0,\n\t\t\t\"page acquire time sleeping (usecs)\" : 0,\n\t\t\t\"page delete rollback time sleeping for state change (usecs)\" : 0,\n\t\t\t\"page reconciliation yielded due to child modification\" : 0\n\t\t},\n\t\t\"transaction\" : {\n\t\t\t\"commit timestamp queue insert to empty\" : 0,\n\t\t\t\"commit timestamp queue inserts to tail\" : 0,\n\t\t\t\"commit timestamp queue inserts total\" : 0,\n\t\t\t\"commit timestamp queue length\" : 0,\n\t\t\t\"number of named snapshots created\" : 0,\n\t\t\t\"number of named snapshots dropped\" : 0,\n\t\t\t\"prepared transactions\" : 0,\n\t\t\t\"prepared transactions committed\" : 0,\n\t\t\t\"prepared transactions currently active\" : 0,\n\t\t\t\"prepared transactions rolled back\" : 0,\n\t\t\t\"query timestamp calls\" : 244434,\n\t\t\t\"read timestamp queue insert to empty\" : 0,\n\t\t\t\"read timestamp queue inserts to head\" : 0,\n\t\t\t\"read timestamp queue inserts total\" : 0,\n\t\t\t\"read timestamp queue length\" : 0,\n\t\t\t\"rollback to stable calls\" : 0,\n\t\t\t\"rollback to stable updates aborted\" : 0,\n\t\t\t\"rollback to stable updates removed from lookaside\" : 0,\n\t\t\t\"set timestamp calls\" : 0,\n\t\t\t\"set timestamp commit calls\" : 0,\n\t\t\t\"set timestamp commit updates\" : 0,\n\t\t\t\"set timestamp oldest calls\" : 0,\n\t\t\t\"set timestamp oldest updates\" : 0,\n\t\t\t\"set timestamp stable calls\" : 0,\n\t\t\t\"set timestamp stable updates\" : 0,\n\t\t\t\"transaction begins\" : 1976,\n\t\t\t\"transaction checkpoint currently running\" : 0,\n\t\t\t\"transaction checkpoint generation\" : 982,\n\t\t\t\"transaction checkpoint max time (msecs)\" : 16,\n\t\t\t\"transaction checkpoint min time (msecs)\" : 1,\n\t\t\t\"transaction checkpoint most recent time (msecs)\" : 2,\n\t\t\t\"transaction checkpoint scrub dirty target\" : 0,\n\t\t\t\"transaction checkpoint scrub time (msecs)\" : 0,\n\t\t\t\"transaction checkpoint total time (msecs)\" : 1575,\n\t\t\t\"transaction checkpoints\" : 981,\n\t\t\t\"transaction checkpoints skipped because database was clean\" : 0,\n\t\t\t\"transaction failures due to cache overflow\" : 0,\n\t\t\t\"transaction fsync calls for checkpoint after allocating the transaction ID\" : 981,\n\t\t\t\"transaction fsync duration for checkpoint after allocating the transaction ID (usecs)\" : 0,\n\t\t\t\"transaction range of IDs currently pinned\" : 0,\n\t\t\t\"transaction range of IDs currently pinned by a checkpoint\" : 0,\n\t\t\t\"transaction range of IDs currently pinned by named snapshots\" : 0,\n\t\t\t\"transaction range of timestamps currently pinned\" : 0,\n\t\t\t\"transaction range of timestamps pinned by the oldest timestamp\" : 0,\n\t\t\t\"transaction sync calls\" : 0,\n\t\t\t\"transactions committed\" : 9,\n\t\t\t\"transactions rolled back\" : 1967,\n\t\t\t\"update conflicts\" : 0\n\t\t},\n\t\t\"concurrentTransactions\" : {\n\t\t\t\"write\" : {\n\t\t\t\t\"out\" : 0,\n\t\t\t\t\"available\" : 128,\n\t\t\t\t\"totalTickets\" : 128\n\t\t\t},\n\t\t\t\"read\" : {\n\t\t\t\t\"out\" : 1,\n\t\t\t\t\"available\" : 127,\n\t\t\t\t\"totalTickets\" : 128\n\t\t\t}\n\t\t}\n\t},\n\t\"mem\" : {\n\t\t\"bits\" : 64,\n\t\t\"resident\" : 76,\n\t\t\"virtual\" : 985,\n\t\t\"supported\" : true,\n\t\t\"mapped\" : 0,\n\t\t\"mappedWithJournal\" : 0\n\t},\n\t\"metrics\" : {\n\t\t\"commands\" : {\n\t\t\t\"buildInfo\" : {\n\t\t\t\t\"failed\" : NumberLong(0),\n\t\t\t\t\"total\" : NumberLong(15)\n\t\t\t},\n\t\t\t\"createIndexes\" : {\n\t\t\t\t\"failed\" : NumberLong(0),\n\t\t\t\t\"total\" : NumberLong(197)\n\t\t\t},\n\t\t\t\"find\" : {\n\t\t\t\t\"failed\" : NumberLong(0),\n\t\t\t\t\"total\" : NumberLong(1)\n\t\t\t},\n\t\t\t\"getCmdLineOpts\" : {\n\t\t\t\t\"failed\" : NumberLong(0),\n\t\t\t\t\"total\" : NumberLong(7)\n\t\t\t},\n\t\t\t\"isMaster\" : {\n\t\t\t\t\"failed\" : NumberLong(0),\n\t\t\t\t\"total\" : NumberLong(14)\n\t\t\t},\n\t\t\t\"ping\" : {\n\t\t\t\t\"failed\" : NumberLong(0),\n\t\t\t\t\"total\" : NumberLong(1)\n\t\t\t},\n\t\t\t\"rolesInfo\" : {\n\t\t\t\t\"failed\" : NumberLong(0),\n\t\t\t\t\"total\" : NumberLong(1)\n\t\t\t},\n\t\t\t\"serverStatus\" : {\n\t\t\t\t\"failed\" : NumberLong(0),\n\t\t\t\t\"total\" : NumberLong(1)\n\t\t\t},\n\t\t\t\"usersInfo\" : {\n\t\t\t\t\"failed\" : NumberLong(0),\n\t\t\t\t\"total\" : NumberLong(3)\n\t\t\t},\n\t\t\t\"whatsmyuri\" : {\n\t\t\t\t\"failed\" : NumberLong(0),\n\t\t\t\t\"total\" : NumberLong(14)\n\t\t\t}\n\t\t},\n\t\t\"cursor\" : {\n\t\t\t\"timedOut\" : NumberLong(0),\n\t\t\t\"open\" : {\n\t\t\t\t\"noTimeout\" : NumberLong(0),\n\t\t\t\t\"pinned\" : NumberLong(0),\n\t\t\t\t\"total\" : NumberLong(0)\n\t\t\t}\n\t\t},\n\t\t\"document\" : {\n\t\t\t\"deleted\" : NumberLong(0),\n\t\t\t\"inserted\" : NumberLong(0),\n\t\t\t\"returned\" : NumberLong(0),\n\t\t\t\"updated\" : NumberLong(0)\n\t\t},\n\t\t\"getLastError\" : {\n\t\t\t\"wtime\" : {\n\t\t\t\t\"num\" : 0,\n\t\t\t\t\"totalMillis\" : 0\n\t\t\t},\n\t\t\t\"wtimeouts\" : NumberLong(0)\n\t\t},\n\t\t\"operation\" : {\n\t\t\t\"scanAndOrder\" : NumberLong(0),\n\t\t\t\"writeConflicts\" : NumberLong(0)\n\t\t},\n\t\t\"queryExecutor\" : {\n\t\t\t\"scanned\" : NumberLong(0),\n\t\t\t\"scannedObjects\" : NumberLong(0)\n\t\t},\n\t\t\"record\" : {\n\t\t\t\"moves\" : NumberLong(0)\n\t\t},\n\t\t\"repl\" : {\n\t\t\t\"executor\" : {\n\t\t\t\t\"pool\" : {\n\t\t\t\t\t\"inProgressCount\" : 0\n\t\t\t\t},\n\t\t\t\t\"queues\" : {\n\t\t\t\t\t\"networkInProgress\" : 0,\n\t\t\t\t\t\"sleepers\" : 0\n\t\t\t\t},\n\t\t\t\t\"unsignaledEvents\" : 0,\n\t\t\t\t\"shuttingDown\" : false,\n\t\t\t\t\"networkInterface\" : \"DEPRECATED: getDiagnosticString is deprecated in NetworkInterfaceTL\"\n\t\t\t},\n\t\t\t\"apply\" : {\n\t\t\t\t\"attemptsToBecomeSecondary\" : NumberLong(0),\n\t\t\t\t\"batches\" : {\n\t\t\t\t\t\"num\" : 0,\n\t\t\t\t\t\"totalMillis\" : 0\n\t\t\t\t},\n\t\t\t\t\"ops\" : NumberLong(0)\n\t\t\t},\n\t\t\t\"buffer\" : {\n\t\t\t\t\"count\" : NumberLong(0),\n\t\t\t\t\"maxSizeBytes\" : NumberLong(0),\n\t\t\t\t\"sizeBytes\" : NumberLong(0)\n\t\t\t},\n\t\t\t\"initialSync\" : {\n\t\t\t\t\"completed\" : NumberLong(0),\n\t\t\t\t\"failedAttempts\" : NumberLong(0),\n\t\t\t\t\"failures\" : NumberLong(0)\n\t\t\t},\n\t\t\t\"network\" : {\n\t\t\t\t\"bytes\" : NumberLong(0),\n\t\t\t\t\"getmores\" : {\n\t\t\t\t\t\"num\" : 0,\n\t\t\t\t\t\"totalMillis\" : 0\n\t\t\t\t},\n\t\t\t\t\"ops\" : NumberLong(0),\n\t\t\t\t\"readersCreated\" : NumberLong(0)\n\t\t\t},\n\t\t\t\"preload\" : {\n\t\t\t\t\"docs\" : {\n\t\t\t\t\t\"num\" : 0,\n\t\t\t\t\t\"totalMillis\" : 0\n\t\t\t\t},\n\t\t\t\t\"indexes\" : {\n\t\t\t\t\t\"num\" : 0,\n\t\t\t\t\t\"totalMillis\" : 0\n\t\t\t\t}\n\t\t\t}\n\t\t},\n\t\t\"storage\" : {\n\t\t\t\"freelist\" : {\n\t\t\t\t\"search\" : {\n\t\t\t\t\t\"bucketExhausted\" : NumberLong(0),\n\t\t\t\t\t\"requests\" : NumberLong(0),\n\t\t\t\t\t\"scanned\" : NumberLong(0)\n\t\t\t\t}\n\t\t\t}\n\t\t},\n\t\t\"ttl\" : {\n\t\t\t\"deletedDocuments\" : NumberLong(0),\n\t\t\t\"passes\" : NumberLong(981)\n\t\t}\n\t},\n\t\"ok\" : 1\n}",
+      "_returncode": 0
+    },
+    "version": "4.0.0",
+    "command_log_tail": [
+      {
+        "command": "docker exec mongo-vulnerable mongo mongodb://127.0.0.1:27017/admin --quiet --eval 'db.getUsers({showCredentials: true})'",
+        "returncode": 0,
+        "stdout": "[ ]",
+        "stderr": ""
+      },
+      {
+        "command": "docker exec mongo-vulnerable mongo mongodb://127.0.0.1:27017/admin --quiet --eval 'db.getRoles({showBuiltinRoles: false})'",
+        "returncode": 0,
+        "stdout": "[ ]",
+        "stderr": ""
+      },
+      {
+        "command": "docker exec mongo-vulnerable mongo mongodb://127.0.0.1:27017/admin --quiet --eval 'db.adminCommand({getCmdLineOpts: 1})'",
+        "returncode": 0,
+        "stdout": "{\n\t\"argv\" : [\n\t\t\"mongod\",\n\t\t\"--bind_ip_all\"\n\t],\n\t\"parsed\" : {\n\t\t\"net\" : {\n\t\t\t\"bindIpAll\" : true\n\t\t}\n\t},\n\t\"ok\" : 1\n}",
+        "stderr": ""
+      },
+      {
+        "command": "docker inspect mongo-vulnerable",
+        "returncode": 0,
+        "stdout": "[\n    {\n        \"Id\": \"4696769942f091057d37498b0c57ee9bd80fbbede5d848fa28dd29853c65c00b\",\n        \"Created\": \"2026-03-20T08:39:37.376043974Z\",\n        \"Path\": \"docker-entrypoint.sh\",\n        \"Args\": [\n            \"mongod\"\n        ],\n        \"State\": {\n            \"Status\": \"running\",\n            \"Running\": true,\n            \"Paused\": false,\n            \"Restarting\": false,\n            \"OOMKilled\": false,\n            \"Dead\": false,\n            \"Pid\": 852423,\n            \"ExitCode\": 0,\n            \"Error\": \"\",\n            \"StartedAt\": \"2026-03-20T08:39:37.477581872Z\",\n            \"FinishedAt\": \"0001-01-01T00:00:00Z\"\n        },\n        \"Image\": \"sha256:fe6f2489e9e54fc1205b32e991f77e4326689319428c51cfbdb9d69fef2d854f\",\n        \"ResolvConfPath\": \"/var/lib/docker/containers/4696769942f091057d37498b0c57ee9bd80fbbede5d848fa28dd29853c65c00b/resolv.conf\",\n        \"HostnamePath\": \"/var/lib/docker/containers/4696769942f091057d37498b0c57ee9bd80fbbede5d848fa28dd29853c65c00b/hostname\",\n        \"HostsPath\": \"/var/lib/docker/containers/4696769942f091057d37498b0c57ee9bd80fbbede5d848fa28dd29853c65c00b/hosts\",\n        \"LogPath\": \"/var/lib/docker/containers/4696769942f091057d37498b0c57ee9bd80fbbede5d848fa28dd29853c65c00b/4696769942f091057d37498b0c57ee9bd80fbbede5d848fa28dd29853c65c00b-json.log\",\n        \"Name\": \"/mongo-vulnerable\",\n        \"RestartCount\": 0,\n        \"Driver\": \"overlayfs\",\n        \"Platform\": \"linux\",\n        \"MountLabel\": \"\",\n        \"ProcessLabel\": \"\",\n        \"AppArmorProfile\": \"docker-default\",\n        \"ExecIDs\": null,\n        \"HostConfig\": {\n            \"Binds\": null,\n            \"ContainerIDFile\": \"\",\n            \"LogConfig\": {\n                \"Type\": \"json-file\",\n                \"Config\": {}\n            },\n            \"NetworkMode\": \"bridge\",\n            \"PortBindings\": {\n                \"27017/tcp\": [\n                    {\n                        \"HostIp\": \"\",\n                        \"HostPort\": \"27019\"\n                    }\n                ]\n            },\n     ",
+        "stderr": ""
+      },
+      {
+        "command": "docker exec mongo-vulnerable mongo mongodb://127.0.0.1:27017/admin --quiet --eval 'db.version()'",
+        "returncode": 0,
+        "stdout": "4.0.0",
+        "stderr": ""
+      },
+      {
+        "command": "docker exec mongo-vulnerable mongo mongodb://127.0.0.1:27017/admin --quiet --eval 'db.runCommand({ping: 1})'",
+        "returncode": 0,
+        "stdout": "{ \"ok\" : 1 }",
+        "stderr": ""
+      },
+      {
+        "command": "docker inspect mongo-vulnerable",
+        "returncode": 0,
+        "stdout": "[\n    {\n        \"Id\": \"4696769942f091057d37498b0c57ee9bd80fbbede5d848fa28dd29853c65c00b\",\n        \"Created\": \"2026-03-20T08:39:37.376043974Z\",\n        \"Path\": \"docker-entrypoint.sh\",\n        \"Args\": [\n            \"mongod\"\n        ],\n        \"State\": {\n            \"Status\": \"running\",\n            \"Running\": true,\n            \"Paused\": false,\n            \"Restarting\": false,\n            \"OOMKilled\": false,\n            \"Dead\": false,\n            \"Pid\": 852423,\n            \"ExitCode\": 0,\n            \"Error\": \"\",\n            \"StartedAt\": \"2026-03-20T08:39:37.477581872Z\",\n            \"FinishedAt\": \"0001-01-01T00:00:00Z\"\n        },\n        \"Image\": \"sha256:fe6f2489e9e54fc1205b32e991f77e4326689319428c51cfbdb9d69fef2d854f\",\n        \"ResolvConfPath\": \"/var/lib/docker/containers/4696769942f091057d37498b0c57ee9bd80fbbede5d848fa28dd29853c65c00b/resolv.conf\",\n        \"HostnamePath\": \"/var/lib/docker/containers/4696769942f091057d37498b0c57ee9bd80fbbede5d848fa28dd29853c65c00b/hostname\",\n        \"HostsPath\": \"/var/lib/docker/containers/4696769942f091057d37498b0c57ee9bd80fbbede5d848fa28dd29853c65c00b/hosts\",\n        \"LogPath\": \"/var/lib/docker/containers/4696769942f091057d37498b0c57ee9bd80fbbede5d848fa28dd29853c65c00b/4696769942f091057d37498b0c57ee9bd80fbbede5d848fa28dd29853c65c00b-json.log\",\n        \"Name\": \"/mongo-vulnerable\",\n        \"RestartCount\": 0,\n        \"Driver\": \"overlayfs\",\n        \"Platform\": \"linux\",\n        \"MountLabel\": \"\",\n        \"ProcessLabel\": \"\",\n        \"AppArmorProfile\": \"docker-default\",\n        \"ExecIDs\": null,\n        \"HostConfig\": {\n            \"Binds\": null,\n            \"ContainerIDFile\": \"\",\n            \"LogConfig\": {\n                \"Type\": \"json-file\",\n                \"Config\": {}\n            },\n            \"NetworkMode\": \"bridge\",\n            \"PortBindings\": {\n                \"27017/tcp\": [\n                    {\n                        \"HostIp\": \"\",\n                        \"HostPort\": \"27019\"\n                    }\n                ]\n            },\n     ",
+        "stderr": ""
+      },
+      {
+        "command": "docker exec mongo-vulnerable mongo mongodb://127.0.0.1:27017/admin --quiet --eval 'db.adminCommand({getCmdLineOpts: 1})'",
+        "returncode": 0,
+        "stdout": "{\n\t\"argv\" : [\n\t\t\"mongod\",\n\t\t\"--bind_ip_all\"\n\t],\n\t\"parsed\" : {\n\t\t\"net\" : {\n\t\t\t\"bindIpAll\" : true\n\t\t}\n\t},\n\t\"ok\" : 1\n}",
+        "stderr": ""
+      },
+      {
+        "command": "docker exec mongo-vulnerable mongo mongodb://127.0.0.1:27017/admin --quiet --eval 'db.serverStatus()'",
+        "returncode": 0,
+        "stdout": "{\n\t\"host\" : \"4696769942f0\",\n\t\"version\" : \"4.0.0\",\n\t\"process\" : \"mongod\",\n\t\"pid\" : NumberLong(1),\n\t\"uptime\" : 58896,\n\t\"uptimeMillis\" : NumberLong(58895354),\n\t\"uptimeEstimate\" : NumberLong(58895),\n\t\"localTime\" : ISODate(\"2026-03-21T01:01:13.003Z\"),\n\t\"asserts\" : {\n\t\t\"regular\" : 0,\n\t\t\"warning\" : 0,\n\t\t\"msg\" : 0,\n\t\t\"user\" : 0,\n\t\t\"rollovers\" : 0\n\t},\n\t\"connections\" : {\n\t\t\"current\" : 1,\n\t\t\"available\" : 818,\n\t\t\"totalCreated\" : 14\n\t},\n\t\"extra_info\" : {\n\t\t\"note\" : \"fields vary by platform\",\n\t\t\"page_faults\" : 0\n\t},\n\t\"freeMonitoring\" : {\n\t\t\"state\" : \"undecided\"\n\t},\n\t\"globalLock\" : {\n\t\t\"totalTime\" : NumberLong(\"58895355000\"),\n\t\t\"currentQueue\" : {\n\t\t\t\"total\" : 0,\n\t\t\t\"readers\" : 0,\n\t\t\t\"writers\" : 0\n\t\t},\n\t\t\"activeClients\" : {\n\t\t\t\"total\" : 12,\n\t\t\t\"readers\" : 0,\n\t\t\t\"writers\" : 0\n\t\t}\n\t},\n\t\"locks\" : {\n\t\t\"Global\" : {\n\t\t\t\"acquireCount\" : {\n\t\t\t\t\"r\" : NumberLong(152670),\n\t\t\t\t\"w\" : NumberLong(1185),\n\t\t\t\t\"W\" : NumberLong(5)\n\t\t\t},\n\t\t\t\"acquireWaitCount\" : {\n\t\t\t\t\"r\" : NumberLong(1)\n\t\t\t},\n\t\t\t\"timeAcquiringMicros\" : {\n\t\t\t\t\"r\" : NumberLong(13)\n\t\t\t}\n\t\t},\n\t\t\"Database\" : {\n\t\t\t\"acquireCount\" : {\n\t\t\t\t\"r\" : NumberLong(46296),\n\t\t\t\t\"w\" : NumberLong(981),\n\t\t\t\t\"R\" : NumberLong(2),\n\t\t\t\t\"W\" : NumberLong(204)\n\t\t\t}\n\t\t},\n\t\t\"Collection\" : {\n\t\t\t\"acquireCount\" : {\n\t\t\t\t\"r\" : NumberLong(46296),\n\t\t\t\t\"w\" : NumberLong(983)\n\t\t\t}\n\t\t}\n\t},\n\t\"logicalSessionRecordCache\" : {\n\t\t\"activeSessionsCount\" : 0,\n\t\t\"sessionsCollectionJobCount\" : 197,\n\t\t\"lastSessionsCollectionJobDurationMillis\" : 0,\n\t\t\"lastSessionsCollectionJobTimestamp\" : ISODate(\"2026-03-21T00:59:38.015Z\"),\n\t\t\"lastSessionsCollectionJobEntriesRefreshed\" : 0,\n\t\t\"lastSessionsCollectionJobEntriesEnded\" : 0,\n\t\t\"lastSessionsCollectionJobCursorsClosed\" : 0,\n\t\t\"transactionReaperJobCount\" : 0,\n\t\t\"lastTransactionReaperJobDurationMillis\" : 0,\n\t\t\"lastTransactionReaperJobTimestamp\" : ISODate(\"2026-03-20T08:39:37.675Z\"),\n\t\t\"lastTransactionReaperJobEntriesCleanedUp\" : 0\n\t},\n\t\"network\" : {\n\t\t\"bytesIn\" : NumberLong(6308),\n\t\t\"bytesOut\" : NumberLong(24919),\n\t\t\"physicalBytesIn\" : NumberLong",
+        "stderr": ""
+      },
+      {
+        "command": "docker exec mongo-vulnerable mongo mongodb://127.0.0.1:27017/admin --quiet --eval 'db.version()'",
+        "returncode": 0,
+        "stdout": "4.0.0",
+        "stderr": ""
+      }
+    ],
+    "last_error": null,
+    "container_meta": {
+      "Id": "4696769942f091057d37498b0c57ee9bd80fbbede5d848fa28dd29853c65c00b",
+      "Created": "2026-03-20T08:39:37.376043974Z",
+      "Path": "docker-entrypoint.sh",
+      "Args": [
+        "mongod"
+      ],
+      "State": {
+        "Status": "running",
+        "Running": true,
+        "Paused": false,
+        "Restarting": false,
+        "OOMKilled": false,
+        "Dead": false,
+        "Pid": 852423,
+        "ExitCode": 0,
+        "Error": "",
+        "StartedAt": "2026-03-20T08:39:37.477581872Z",
+        "FinishedAt": "0001-01-01T00:00:00Z"
+      },
+      "Image": "sha256:fe6f2489e9e54fc1205b32e991f77e4326689319428c51cfbdb9d69fef2d854f",
+      "ResolvConfPath": "/var/lib/docker/containers/4696769942f091057d37498b0c57ee9bd80fbbede5d848fa28dd29853c65c00b/resolv.conf",
+      "HostnamePath": "/var/lib/docker/containers/4696769942f091057d37498b0c57ee9bd80fbbede5d848fa28dd29853c65c00b/hostname",
+      "HostsPath": "/var/lib/docker/containers/4696769942f091057d37498b0c57ee9bd80fbbede5d848fa28dd29853c65c00b/hosts",
+      "LogPath": "/var/lib/docker/containers/4696769942f091057d37498b0c57ee9bd80fbbede5d848fa28dd29853c65c00b/4696769942f091057d37498b0c57ee9bd80fbbede5d848fa28dd29853c65c00b-json.log",
+      "Name": "/mongo-vulnerable",
+      "RestartCount": 0,
+      "Driver": "overlayfs",
+      "Platform": "linux",
+      "MountLabel": "",
+      "ProcessLabel": "",
+      "AppArmorProfile": "docker-default",
+      "ExecIDs": null,
+      "HostConfig": {
+        "Binds": null,
+        "ContainerIDFile": "",
+        "LogConfig": {
+          "Type": "json-file",
+          "Config": {}
+        },
+        "NetworkMode": "bridge",
+        "PortBindings": {
+          "27017/tcp": [
+            {
+              "HostIp": "",
+              "HostPort": "27019"
+            }
+          ]
+        },
+        "RestartPolicy": {
+          "Name": "no",
+          "MaximumRetryCount": 0
+        },
+        "AutoRemove": false,
+        "VolumeDriver": "",
+        "VolumesFrom": null,
+        "ConsoleSize": [
+          0,
+          0
+        ],
+        "CapAdd": null,
+        "CapDrop": null,
+        "CgroupnsMode": "private",
+        "Dns": null,
+        "DnsOptions": [],
+        "DnsSearch": [],
+        "ExtraHosts": null,
+        "GroupAdd": null,
+        "IpcMode": "private",
+        "Cgroup": "",
+        "Links": null,
+        "OomScoreAdj": 0,
+        "PidMode": "",
+        "Privileged": false,
+        "PublishAllPorts": false,
+        "ReadonlyRootfs": false,
+        "SecurityOpt": null,
+        "UTSMode": "",
+        "UsernsMode": "",
+        "ShmSize": 67108864,
+        "Runtime": "runc",
+        "Isolation": "",
+        "CpuShares": 0,
+        "Memory": 0,
+        "NanoCpus": 0,
+        "CgroupParent": "",
+        "BlkioWeight": 0,
+        "BlkioWeightDevice": [],
+        "BlkioDeviceReadBps": [],
+        "BlkioDeviceWriteBps": [],
+        "BlkioDeviceReadIOps": [],
+        "BlkioDeviceWriteIOps": [],
+        "CpuPeriod": 0,
+        "CpuQuota": 0,
+        "CpuRealtimePeriod": 0,
+        "CpuRealtimeRuntime": 0,
+        "CpusetCpus": "",
+        "CpusetMems": "",
+        "Devices": [],
+        "DeviceCgroupRules": null,
+        "DeviceRequests": null,
+        "MemoryReservation": 0,
+        "MemorySwap": 0,
+        "MemorySwappiness": null,
+        "OomKillDisable": null,
+        "PidsLimit": null,
+        "Ulimits": [],
+        "CpuCount": 0,
+        "CpuPercent": 0,
+        "IOMaximumIOps": 0,
+        "IOMaximumBandwidth": 0,
+        "MaskedPaths": [
+          "/proc/acpi",
+          "/proc/asound",
+          "/proc/interrupts",
+          "/proc/kcore",
+          "/proc/keys",
+          "/proc/latency_stats",
+          "/proc/sched_debug",
+          "/proc/scsi",
+          "/proc/timer_list",
+          "/proc/timer_stats",
+          "/sys/devices/virtual/powercap",
+          "/sys/firmware"
+        ],
+        "ReadonlyPaths": [
+          "/proc/bus",
+          "/proc/fs",
+          "/proc/irq",
+          "/proc/sys",
+          "/proc/sysrq-trigger"
+        ]
+      },
+      "Storage": {
+        "RootFS": {
+          "Snapshot": {
+            "Name": "overlayfs"
+          }
+        }
+      },
+      "Mounts": [
+        {
+          "Type": "volume",
+          "Name": "0a15a71b7179ea185dac0b55c7845a518b2815e76a6c757a4e39be3afea4ef3d",
+          "Source": "/var/lib/docker/volumes/0a15a71b7179ea185dac0b55c7845a518b2815e76a6c757a4e39be3afea4ef3d/_data",
+          "Destination": "/data/db",
+          "Driver": "local",
+          "Mode": "",
+          "RW": true,
+          "Propagation": ""
+        },
+        {
+          "Type": "volume",
+          "Name": "18558885e84d4cd7d8a6f134d6e688c0348db7e166b9875ec0dba89233806917",
+          "Source": "/var/lib/docker/volumes/18558885e84d4cd7d8a6f134d6e688c0348db7e166b9875ec0dba89233806917/_data",
+          "Destination": "/data/configdb",
+          "Driver": "local",
+          "Mode": "",
+          "RW": true,
+          "Propagation": ""
+        }
+      ],
+      "Config": {
+        "Hostname": "4696769942f0",
+        "Domainname": "",
+        "User": "",
+        "AttachStdin": false,
+        "AttachStdout": false,
+        "AttachStderr": false,
+        "ExposedPorts": {
+          "27017/tcp": {}
+        },
+        "Tty": false,
+        "OpenStdin": false,
+        "StdinOnce": false,
+        "Env": [
+          "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+          "GOSU_VERSION=1.10",
+          "JSYAML_VERSION=3.10.0",
+          "GPG_KEYS=9DA31620334BD75D9DCB49F368818C72E52529D4",
+          "MONGO_PACKAGE=mongodb-org",
+          "MONGO_REPO=repo.mongodb.org",
+          "MONGO_MAJOR=4.0",
+          "MONGO_VERSION=4.0.0"
+        ],
+        "Cmd": [
+          "mongod"
+        ],
+        "Image": "mongo:4.0.0",
+        "Volumes": {
+          "/data/configdb": {},
+          "/data/db": {}
+        },
+        "WorkingDir": "",
+        "Entrypoint": [
+          "docker-entrypoint.sh"
+        ],
+        "Labels": {}
+      },
+      "NetworkSettings": {
+        "SandboxID": "ee3f20a580ee91f1a4fcc604278bb6401a621ba1319be62e8b46fe69b043c9eb",
+        "SandboxKey": "/var/run/docker/netns/ee3f20a580ee",
+        "Ports": {
+          "27017/tcp": [
+            {
+              "HostIp": "0.0.0.0",
+              "HostPort": "27019"
+            },
+            {
+              "HostIp": "::",
+              "HostPort": "27019"
+            }
+          ]
+        },
+        "Networks": {
+          "bridge": {
+            "IPAMConfig": null,
+            "Links": null,
+            "Aliases": null,
+            "DriverOpts": null,
+            "GwPriority": 0,
+            "NetworkID": "55bf6e9f18f847d025d9b4dfb09cc7c0aeaec66b2f7bf76e9a3c25fcf110b751",
+            "EndpointID": "6a2ec979f8fe2e13bf203a55d21a03b874465a7baae33e5080a1bc1bb73323ed",
+            "Gateway": "172.17.0.1",
+            "IPAddress": "172.17.0.5",
+            "MacAddress": "66:7b:9c:65:6a:7a",
+            "IPPrefixLen": 16,
+            "IPv6Gateway": "",
+            "GlobalIPv6Address": "",
+            "GlobalIPv6PrefixLen": 0,
+            "DNSNames": null
+          }
+        }
+      },
+      "ImageManifestDescriptor": {
+        "mediaType": "application/vnd.docker.distribution.manifest.v2+json",
+        "digest": "sha256:1a7884361c4f80c91a46c75001cef5960e86e51567116454776c41238cccd43e",
+        "size": 3236,
+        "platform": {
+          "architecture": "arm64",
+          "os": "linux",
+          "variant": "v8"
+        }
+      }
+    }
+  },
+  "results": [
+    {
+      "check_id": "MO-AUTH-001",
+      "title": "MongoDB authentication must be enabled",
+      "status": "FAIL",
+      "severity": "CRITICAL",
+      "benchmark_control_id": "2.1",
+      "cis_id": "draft-2.1",
+      "fedramp_control": "IA-2",
+      "nist_800_53_controls": [
+        "IA-2",
+        "IA-5",
+        "AC-6"
+      ],
+      "nist_800_171": [
+        "3.5.1",
+        "3.5.2",
+        "3.1.5"
+      ],
+      "cmmc_level": 1,
+      "mitre_attack": [
+        "T1078",
+        "T1078.001",
+        "T1110"
+      ],
+      "mitre_d3fend": [
+        "D3-SPP",
+        "D3-UAP"
+      ],
+      "description": "MongoDB must be started with --auth or security.authorization: enabled to enforce credential-based access control on all connections.",
+      "rationale": "Running MongoDB without authentication allows any client with network access to read, write, and delete all data. This is incompatible with any security framework including NIST SP 800-53 IA-2 (Identification and Authentication).",
+      "actual": "security.authorization='' (not 'enabled')",
+      "expected": "security.authorization=enabled and --noauth absent",
+      "remediation": "Add 'security:\\n  authorization: enabled' to mongod.conf and restart. Alternatively pass --auth to mongod at startup. Create administrative user accounts before enabling authentication.",
+      "references": [
+        "https://www.mongodb.com/docs/manual/tutorial/enable-authentication/",
+        "CIS MongoDB Container Benchmark v1.0 \u00a72.1",
+        "NIST SP 800-53 Rev 5 IA-2"
+      ],
+      "category": "Authentication",
+      "evidence_type": "runtime-config",
+      "evidence": [
+        {
+          "source": "getCmdLineOpts.parsed.security.authorization",
+          "value": {
+            "authorization": "",
+            "argv_noauth": false
+          },
+          "command": "db.adminCommand({getCmdLineOpts: 1})"
+        }
+      ],
+      "cve_ids": [],
+      "kev_score": "",
+      "cve_remediation": "",
+      "local_path": ""
+    },
+    {
+      "check_id": "MO-AUTH-004",
+      "title": "Administrative accounts must be secured with credentials",
+      "status": "FAIL",
+      "severity": "CRITICAL",
+      "benchmark_control_id": "2.4",
+      "cis_id": "draft-2.4",
+      "fedramp_control": "IA-5",
+      "nist_800_53_controls": [
+        "IA-5",
+        "AC-2",
+        "AC-6"
+      ],
+      "nist_800_171": [
+        "3.5.1",
+        "3.5.2",
+        "3.5.3"
+      ],
+      "cmmc_level": 1,
+      "mitre_attack": [
+        "T1078",
+        "T1078.001"
+      ],
+      "mitre_d3fend": [
+        "D3-SPP",
+        "D3-UAP"
+      ],
+      "description": "At least one administrative user must be configured in the admin database with strong credentials before enabling authentication.",
+      "rationale": "Enabling authentication without a pre-configured admin user locks out all access. Administrative accounts without credentials are a critical security gap. NIST SP 800-53 IA-5 requires authenticator management for all accounts.",
+      "actual": "No users found in admin database \u2014 authentication may be misconfigured",
+      "expected": "At least one admin user with SCRAM-SHA-256 credentials in admin db",
+      "remediation": "Create an admin user before enabling authentication: use admin; db.createUser({user: 'admin', pwd: passwordPrompt(), roles: [{role: 'userAdminAnyDatabase', db: 'admin'}]})",
+      "references": [
+        "https://www.mongodb.com/docs/manual/tutorial/enable-authentication/",
+        "https://www.mongodb.com/docs/manual/reference/built-in-roles/",
+        "CIS MongoDB Container Benchmark v1.0 \u00a72.4"
+      ],
+      "category": "Authentication",
+      "evidence_type": "runtime-config",
+      "evidence": [
+        {
+          "source": "getUsers.admin_db",
+          "value": {
+            "admin_users_count": 0,
+            "root_users_count": 0,
+            "user_names": []
+          },
+          "command": "db.getUsers({showCredentials: true})"
+        }
+      ],
+      "cve_ids": [],
+      "kev_score": "",
+      "cve_remediation": "",
+      "local_path": ""
+    },
+    {
+      "check_id": "MO-AUTH-005",
+      "title": "Role-based access control (RBAC) must be enabled",
+      "status": "FAIL",
+      "severity": "CRITICAL",
+      "benchmark_control_id": "2.5",
+      "cis_id": "draft-2.5",
+      "fedramp_control": "AC-3",
+      "nist_800_53_controls": [
+        "AC-3",
+        "AC-6",
+        "AC-2"
+      ],
+      "nist_800_171": [
+        "3.1.1",
+        "3.1.2",
+        "3.1.5"
+      ],
+      "cmmc_level": 1,
+      "mitre_attack": [
+        "T1078",
+        "T1068"
+      ],
+      "mitre_d3fend": [
+        "D3-RBAC",
+        "D3-UAP"
+      ],
+      "description": "MongoDB's role-based access control must be enabled via security.authorization=enabled in mongod.conf.",
+      "rationale": "RBAC is MongoDB's mechanism for enforcing least-privilege access. Without RBAC, any authenticated user has full access to all databases. NIST SP 800-53 AC-3 requires enforcement of approved authorizations.",
+      "actual": "authorization='', noauth=False",
+      "expected": "security.authorization=enabled",
+      "remediation": "Enable authorization in mongod.conf: security:\\n  authorization: enabled Ensure all users have been assigned appropriate roles before enabling.",
+      "references": [
+        "https://www.mongodb.com/docs/manual/core/authorization/",
+        "https://www.mongodb.com/docs/manual/reference/built-in-roles/",
+        "CIS MongoDB Container Benchmark v1.0 \u00a72.5",
+        "NIST SP 800-53 Rev 5 AC-3"
+      ],
+      "category": "Authentication",
+      "evidence_type": "runtime-config",
+      "evidence": [
+        {
+          "source": "getCmdLineOpts.parsed.security.authorization",
+          "value": {
+            "authorization": "",
+            "noauth_in_argv": false
+          },
+          "command": "db.adminCommand({getCmdLineOpts: 1})"
+        }
+      ],
+      "cve_ids": [],
+      "kev_score": "",
+      "cve_remediation": "",
+      "local_path": ""
+    },
+    {
+      "check_id": "MO-ENC-001",
+      "title": "TLS must be required for all client connections",
+      "status": "FAIL",
+      "severity": "CRITICAL",
+      "benchmark_control_id": "3.1",
+      "cis_id": "draft-3.1",
+      "fedramp_control": "SC-8",
+      "nist_800_53_controls": [
+        "SC-8",
+        "SC-13"
+      ],
+      "nist_800_171": [
+        "3.13.8"
+      ],
+      "cmmc_level": 2,
+      "mitre_attack": [
+        "T1040",
+        "T1557"
+      ],
+      "mitre_d3fend": [
+        "D3-ET",
+        "D3-MH"
+      ],
+      "description": "MongoDB must be configured with net.tls.mode: requireTLS to enforce encrypted connections for all clients.",
+      "rationale": "Without TLS, MongoDB traffic including credentials and data is transmitted in plaintext and vulnerable to interception. NIST SP 800-53 SC-8 requires transmission confidentiality and integrity protections.",
+      "actual": "net.tls.mode not configured (found: '')",
+      "expected": "net.tls.mode=requireTLS",
+      "remediation": "Configure TLS in mongod.conf: net:\\n  tls:\\n    mode: requireTLS\\n    certificateKeyFile: /etc/mongodb/server.pem\\n    CAFile: /etc/mongodb/ca.pem Obtain or generate a TLS certificate before enabling.",
+      "references": [
+        "https://www.mongodb.com/docs/manual/tutorial/configure-ssl/",
+        "CIS MongoDB Container Benchmark v1.0 \u00a73.1",
+        "NIST SP 800-53 Rev 5 SC-8"
+      ],
+      "category": "Encryption",
+      "evidence_type": "runtime-config",
+      "evidence": [
+        {
+          "source": "getCmdLineOpts.parsed.net.tls",
+          "value": {
+            "tls_mode": "",
+            "tls_config": {},
+            "ssl_config": {}
+          },
+          "command": "db.adminCommand({getCmdLineOpts: 1})"
+        }
+      ],
+      "cve_ids": [],
+      "kev_score": "",
+      "cve_remediation": "",
+      "local_path": ""
+    },
+    {
+      "check_id": "MO-VER-001",
+      "title": "MongoDB version 4.0.0 \u2014 CVE/KEV vulnerability scan",
+      "status": "FAIL",
+      "severity": "CRITICAL",
+      "benchmark_control_id": null,
+      "cis_id": null,
+      "fedramp_control": null,
+      "nist_800_53_controls": [],
+      "nist_800_171": [],
+      "cmmc_level": null,
+      "mitre_attack": [],
+      "mitre_d3fend": [],
+      "description": "MongoDB 4.0.0 has 1 known CVE(s): CVE-2025-14847 (CVSS: 7.5). KEV hits: 1.",
+      "rationale": "",
+      "actual": "version=4.0.0, cves=1, kev_hits=1",
+      "expected": "No CVEs for MongoDB 4.0.0",
+      "remediation": "Upgrade MongoDB to a patched version. Currently running: 4.0.0. See NVD for affected version ranges. | CISA KEV required action for CVE-2025-14847: Apply mitigations per vendor instructions, follow applicable BOD 22-01 guidance for cloud services, or discontinue use of the product if mitigations are unavailable.",
+      "references": [
+        "https://nvd.nist.gov/",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+        "https://nvd.nist.gov/vuln/detail/CVE-2025-14847"
+      ],
+      "category": "vulnerability-management",
+      "evidence_type": "runtime-config",
+      "evidence": [],
+      "cve_ids": [
+        "CVE-2025-14847"
+      ],
+      "kev_score": "HIGH_PRIORITY (CISA KEV - Added: 2025-12-29)",
+      "cve_remediation": "Upgrade MongoDB to a patched version. Currently running: 4.0.0. See NVD for affected version ranges. | CISA KEV required action for CVE-2025-14847: Apply mitigations per vendor instructions, follow applicable BOD 22-01 guidance for cloud services, or discontinue use of the product if mitigations are unavailable.",
+      "local_path": "/usr/bin/mongod"
+    },
+    {
+      "check_id": "MO-CONT-001",
+      "title": "Verify MongoDB process runs as a non-root user",
+      "status": "FAIL",
+      "severity": "HIGH",
+      "benchmark_control_id": "7.1",
+      "cis_id": "draft-7.1",
+      "fedramp_control": "AC-6",
+      "nist_800_53_controls": [
+        "AC-6",
+        "CM-7"
+      ],
+      "nist_800_171": [
+        "3.1.5",
+        "3.1.6",
+        "3.4.6"
+      ],
+      "cmmc_level": 1,
+      "mitre_attack": [
+        "T1611",
+        "T1068"
+      ],
+      "mitre_d3fend": [
+        "D3-CH",
+        "D3-UAP"
+      ],
+      "description": "The MongoDB container should run as a non-root user to limit the blast radius if container isolation is bypassed.",
+      "rationale": "Running as UID 0 inside a container provides a direct privilege escalation path to the host if the container runtime or kernel has a vulnerability. NIST SP 800-190 \u00a74.4.1 requires non-root execution as a baseline control. The official MongoDB image uses UID 999 (mongodb user).",
+      "actual": "User not set (defaults to root)",
+      "expected": "non-zero, non-root UID (e.g. USER mongodb or runAsUser: 999)",
+      "remediation": "Set USER <uid> in the Dockerfile or configure runAsUser/runAsNonRoot in the pod/container securityContext. Use a dedicated mongodb UID (e.g. 999).",
+      "references": [
+        "CIS Docker Benchmark v1.6 \u00a74.1",
+        "CIS Kubernetes Benchmark v1.8 \u00a75.2.6",
+        "NIST SP 800-190 \u00a74.4.1"
+      ],
+      "category": "Container",
+      "evidence_type": "container-config",
+      "evidence": [
+        {
+          "source": "container.docker.user",
+          "value": {
+            "user": "",
+            "run_as_non_root": null
+          },
+          "command": "docker inspect mongo-vulnerable"
+        }
+      ],
+      "cve_ids": [],
+      "kev_score": "",
+      "cve_remediation": "",
+      "local_path": ""
+    },
+    {
+      "check_id": "MO-CONT-005",
+      "title": "Verify MongoDB container has memory and CPU resource limits configured",
+      "status": "FAIL",
+      "severity": "MEDIUM",
+      "benchmark_control_id": "7.5",
+      "cis_id": "draft-7.5",
+      "fedramp_control": "SC-6",
+      "nist_800_53_controls": [
+        "SC-6",
+        "SI-17"
+      ],
+      "nist_800_171": [
+        "3.4.2"
+      ],
+      "cmmc_level": 2,
+      "mitre_attack": [
+        "T1499"
+      ],
+      "mitre_d3fend": [
+        "D3-CH",
+        "D3-PH"
+      ],
+      "description": "Resource limits prevent a MongoDB container from consuming unbounded host CPU or memory, which could cause denial-of-service to co-located workloads.",
+      "rationale": "Without limits, a MongoDB memory spike (e.g. from a large working set) can exhaust host memory and cause OOM kills across unrelated workloads. CPU limits prevent noisy-neighbor impacts in shared environments.",
+      "actual": "memory_limit=unset, cpu_limit=unset",
+      "expected": "both memory and CPU limits set",
+      "remediation": "Set resources.limits.memory and resources.limits.cpu in the container spec (Kubernetes), or --memory and --cpus for docker run. Size limits based on expected MongoDB working set with headroom.",
+      "references": [
+        "CIS Docker Benchmark v1.6 \u00a75.10",
+        "CIS Kubernetes Benchmark v1.8 \u00a75.2.3 (resource quotas)",
+        "NIST SP 800-190 \u00a74.5"
+      ],
+      "category": "Container",
+      "evidence_type": "container-config",
+      "evidence": [
+        {
+          "source": "container.docker.resource_limits",
+          "value": {
+            "memory_limit_set": false,
+            "cpu_limit_set": false
+          },
+          "command": "docker inspect mongo-vulnerable"
+        }
+      ],
+      "cve_ids": [],
+      "kev_score": "",
+      "cve_remediation": "",
+      "local_path": ""
+    },
+    {
+      "check_id": "MO-AUTHZ-004",
+      "title": "userAdminAnyDatabase role must not be assigned to application accounts",
+      "status": "PASS",
+      "severity": "CRITICAL",
+      "benchmark_control_id": "5.4",
+      "cis_id": "draft-5.4",
+      "fedramp_control": "AC-6",
+      "nist_800_53_controls": [
+        "AC-6",
+        "AC-5"
+      ],
+      "nist_800_171": [
+        "3.1.4",
+        "3.1.5"
+      ],
+      "cmmc_level": 2,
+      "mitre_attack": [
+        "T1068",
+        "T1078"
+      ],
+      "mitre_d3fend": [
+        "D3-RBAC",
+        "D3-UAP"
+      ],
+      "description": "The userAdminAnyDatabase role allows the holder to create and modify users in any database, effectively enabling privilege escalation. This role must be restricted to dedicated human administrator accounts.",
+      "rationale": "userAdminAnyDatabase is functionally equivalent to a superuser role \u2014 its holder can grant any privilege to any user on any database. Assigning this to application service accounts creates a direct path for privilege escalation. NIST SP 800-53 AC-5 requires separation of duties.",
+      "actual": "No accounts with userAdminAnyDatabase (0 users checked)",
+      "expected": "userAdminAnyDatabase assigned only to dedicated admin accounts in admin db",
+      "remediation": "Remove userAdminAnyDatabase from application accounts: db.revokeRolesFromUser('<user>', [{role: 'userAdminAnyDatabase', db: 'admin'}]) Assign appropriate minimum roles instead.",
+      "references": [
+        "https://www.mongodb.com/docs/manual/reference/built-in-roles/#userAdminAnyDatabase",
+        "https://www.mongodb.com/docs/manual/core/authorization/",
+        "CIS MongoDB Container Benchmark v1.0 \u00a75.4",
+        "NIST SP 800-53 Rev 5 AC-5, AC-6"
+      ],
+      "category": "Authorization",
+      "evidence_type": "runtime-config",
+      "evidence": [
+        {
+          "source": "getUsers.userAdminAnyDatabase_assignments",
+          "value": {
+            "total_with_useradmin": [],
+            "suspicious_useradmin": []
+          },
+          "command": "db.getUsers({showCredentials: true})"
+        }
+      ],
+      "cve_ids": [],
+      "kev_score": "",
+      "cve_remediation": "",
+      "local_path": ""
+    },
+    {
+      "check_id": "MO-CONT-002",
+      "title": "Verify MongoDB container does not run in privileged mode",
+      "status": "PASS",
+      "severity": "CRITICAL",
+      "benchmark_control_id": "7.2",
+      "cis_id": "draft-7.2",
+      "fedramp_control": "CM-7",
+      "nist_800_53_controls": [
+        "CM-7",
+        "AC-6",
+        "SC-4"
+      ],
+      "nist_800_171": [
+        "3.4.2",
+        "3.4.6"
+      ],
+      "cmmc_level": 2,
+      "mitre_attack": [
+        "T1611"
+      ],
+      "mitre_d3fend": [
+        "D3-CH"
+      ],
+      "description": "Privileged containers have near-unrestricted host access. MongoDB should never require privileged mode.",
+      "rationale": "Privileged mode disables seccomp, AppArmor, SELinux, and capability restrictions, effectively granting root on the host. There is no legitimate MongoDB use case that requires privileged mode.",
+      "actual": "Privileged=False",
+      "expected": "privileged=False, allowPrivilegeEscalation=False",
+      "remediation": "Remove privileged: true from the container spec. Set allowPrivilegeEscalation: false in the securityContext (Kubernetes).",
+      "references": [
+        "CIS Docker Benchmark v1.6 \u00a75.4",
+        "CIS Kubernetes Benchmark v1.8 \u00a75.2.1",
+        "NIST SP 800-190 \u00a74.4.2"
+      ],
+      "category": "Container",
+      "evidence_type": "container-config",
+      "evidence": [
+        {
+          "source": "container.docker.privileged",
+          "value": {
+            "privileged": false,
+            "allowPrivilegeEscalation": null
+          },
+          "command": "docker inspect mongo-vulnerable"
+        }
+      ],
+      "cve_ids": [],
+      "kev_score": "",
+      "cve_remediation": "",
+      "local_path": ""
+    },
+    {
+      "check_id": "MO-CONT-006",
+      "title": "Verify MongoDB container does not share host network, PID, or IPC namespaces",
+      "status": "PASS",
+      "severity": "HIGH",
+      "benchmark_control_id": "7.6",
+      "cis_id": "draft-7.6",
+      "fedramp_control": "SC-4",
+      "nist_800_53_controls": [
+        "SC-4",
+        "SC-7",
+        "AC-6"
+      ],
+      "nist_800_171": [
+        "3.4.2",
+        "3.1.3",
+        "3.1.5"
+      ],
+      "cmmc_level": 2,
+      "mitre_attack": [
+        "T1611",
+        "T1049"
+      ],
+      "mitre_d3fend": [
+        "D3-CH",
+        "D3-NI"
+      ],
+      "description": "Sharing host namespaces collapses isolation boundaries between the MongoDB container and the host or other containers.",
+      "rationale": "hostNetwork exposes MongoDB to all host interfaces and removes network isolation. hostPID allows the container to inspect and signal host processes. hostIPC allows shared memory access across container boundaries. None of these are required by MongoDB in a correctly designed deployment.",
+      "actual": "hostNetwork=False, hostPID=False, hostIPC=False",
+      "expected": "hostNetwork=False, hostPID=False, hostIPC=False",
+      "remediation": "Remove hostNetwork, hostPID, and hostIPC from the pod spec. If network performance is a concern, use a CNI plugin rather than hostNetwork.",
+      "references": [
+        "CIS Docker Benchmark v1.6 \u00a75.14, \u00a75.16, \u00a75.17",
+        "CIS Kubernetes Benchmark v1.8 \u00a75.2.2, \u00a75.2.3, \u00a75.2.4",
+        "NIST SP 800-190 \u00a74.4.2"
+      ],
+      "category": "Container",
+      "evidence_type": "container-config",
+      "evidence": [
+        {
+          "source": "container.docker.namespaces",
+          "value": {
+            "hostNetwork": false,
+            "hostPID": false,
+            "hostIPC": false
+          },
+          "command": "docker inspect mongo-vulnerable"
+        }
+      ],
+      "cve_ids": [],
+      "kev_score": "",
+      "cve_remediation": "",
+      "local_path": ""
+    },
+    {
+      "check_id": "MO-NET-003",
+      "title": "MongoDB HTTP status interface must be disabled",
+      "status": "PASS",
+      "severity": "HIGH",
+      "benchmark_control_id": "4.3",
+      "cis_id": "draft-4.3",
+      "fedramp_control": "CM-7",
+      "nist_800_53_controls": [
+        "CM-7",
+        "SC-7"
+      ],
+      "nist_800_171": [
+        "3.4.6",
+        "3.4.7"
+      ],
+      "cmmc_level": 2,
+      "mitre_attack": [
+        "T1190",
+        "T1133"
+      ],
+      "mitre_d3fend": [
+        "D3-ACH"
+      ],
+      "description": "The MongoDB HTTP status interface (deprecated in 3.2, removed in 3.6) must not be enabled as it exposes operational data without authentication.",
+      "rationale": "The HTTP interface exposed MongoDB server status and operational data on port 28017 without requiring authentication. It was removed in MongoDB 3.6 but may still be configurable in older deployments. NIST SP 800-53 CM-7 requires disabling unnecessary functionality.",
+      "actual": "net.http.enabled=False (HTTP interface disabled or not configured)",
+      "expected": "net.http.enabled=false or not configured",
+      "remediation": "If running MongoDB < 3.6, disable the HTTP interface: net:\\n  http:\\n    enabled: false Upgrade to MongoDB 6.0+ where this interface has been removed.",
+      "references": [
+        "https://www.mongodb.com/docs/v3.6/reference/configuration-options/#net.http.enabled",
+        "CIS MongoDB Container Benchmark v1.0 \u00a74.3",
+        "NIST SP 800-53 Rev 5 CM-7"
+      ],
+      "category": "Network",
+      "evidence_type": "runtime-config",
+      "evidence": [
+        {
+          "source": "getCmdLineOpts.parsed.net.http",
+          "value": {},
+          "command": "db.adminCommand({getCmdLineOpts: 1})"
+        }
+      ],
+      "cve_ids": [],
+      "kev_score": "",
+      "cve_remediation": "",
+      "local_path": ""
+    },
+    {
+      "check_id": "MO-NET-004",
+      "title": "MongoDB REST API interface must be disabled",
+      "status": "PASS",
+      "severity": "HIGH",
+      "benchmark_control_id": "4.4",
+      "cis_id": "draft-4.4",
+      "fedramp_control": "CM-7",
+      "nist_800_53_controls": [
+        "CM-7",
+        "AC-17"
+      ],
+      "nist_800_171": [
+        "3.4.6",
+        "3.4.7"
+      ],
+      "cmmc_level": 2,
+      "mitre_attack": [
+        "T1190"
+      ],
+      "mitre_d3fend": [
+        "D3-ACH"
+      ],
+      "description": "The MongoDB REST interface (net.http.RESTInterfaceEnabled) must not be enabled as it provides unauthenticated read access to the database.",
+      "rationale": "The REST interface allowed HTTP GET requests to query MongoDB data without authentication. It was deprecated in MongoDB 3.2 and removed in 3.6. Any enabled REST interface in older deployments is a critical risk. NIST SP 800-53 CM-7 requires disabling all unnecessary services.",
+      "actual": "net.http.RESTInterfaceEnabled=False (REST API disabled)",
+      "expected": "net.http.RESTInterfaceEnabled=false or not configured",
+      "remediation": "If using MongoDB < 3.6, disable the REST interface: net:\\n  http:\\n    RESTInterfaceEnabled: false Upgrade to MongoDB 6.0+ where this interface no longer exists.",
+      "references": [
+        "https://www.mongodb.com/docs/v3.6/reference/configuration-options/#net.http.RESTInterfaceEnabled",
+        "CIS MongoDB Container Benchmark v1.0 \u00a74.4",
+        "NIST SP 800-53 Rev 5 CM-7"
+      ],
+      "category": "Network",
+      "evidence_type": "runtime-config",
+      "evidence": [
+        {
+          "source": "getCmdLineOpts.parsed.net.http.RESTInterfaceEnabled",
+          "value": false,
+          "command": "db.adminCommand({getCmdLineOpts: 1})"
+        }
+      ],
+      "cve_ids": [],
+      "kev_score": "",
+      "cve_remediation": "",
+      "local_path": ""
+    },
+    {
+      "check_id": "MO-NET-005",
+      "title": "Wire protocol compression configuration should be reviewed",
+      "status": "PASS",
+      "severity": "LOW",
+      "benchmark_control_id": "4.5",
+      "cis_id": "draft-4.5",
+      "fedramp_control": null,
+      "nist_800_53_controls": [
+        "SC-8"
+      ],
+      "nist_800_171": [
+        "3.13.8"
+      ],
+      "cmmc_level": 2,
+      "mitre_attack": [
+        "T1040"
+      ],
+      "mitre_d3fend": [
+        "D3-ET"
+      ],
+      "description": "MongoDB wire protocol compression (snappy, zlib, zstd) can be used to reduce bandwidth but may introduce CRIME/BREACH-style vulnerabilities when combined with TLS encryption.",
+      "rationale": "Combining compression with TLS can leak information about encrypted content via compression ratio oracles (CRIME attack). For high-sensitivity data, consider disabling compression when TLS is in use, or use zstd which is considered more resistant to such attacks.",
+      "actual": "net.compression.compressors not configured (compression disabled)",
+      "expected": "Compression disabled or using zstd; reviewed in context of TLS usage",
+      "remediation": "To disable compression: net:\\n  compression:\\n    compressors: disabled If compression is required for performance, prefer zstd over snappy/zlib. Review in context of data sensitivity and network trust.",
+      "references": [
+        "https://www.mongodb.com/docs/manual/reference/configuration-options/#net.compression.compressors",
+        "CIS MongoDB Container Benchmark v1.0 \u00a74.5"
+      ],
+      "category": "Network",
+      "evidence_type": "runtime-config",
+      "evidence": [
+        {
+          "source": "getCmdLineOpts.parsed.net.compression",
+          "value": {
+            "compressors": "",
+            "tls_mode": ""
+          },
+          "command": "db.adminCommand({getCmdLineOpts: 1})"
+        }
+      ],
+      "cve_ids": [],
+      "kev_score": "",
+      "cve_remediation": "",
+      "local_path": ""
+    },
+    {
+      "check_id": "MO-AUTHZ-003",
+      "title": "Custom roles must follow the principle of least privilege",
+      "status": "PASS",
+      "severity": "MEDIUM",
+      "benchmark_control_id": "5.3",
+      "cis_id": "draft-5.3",
+      "fedramp_control": "AC-6",
+      "nist_800_53_controls": [
+        "AC-6",
+        "AC-3"
+      ],
+      "nist_800_171": [
+        "3.1.1",
+        "3.1.2",
+        "3.1.5"
+      ],
+      "cmmc_level": 1,
+      "mitre_attack": [
+        "T1078"
+      ],
+      "mitre_d3fend": [
+        "D3-RBAC"
+      ],
+      "description": "No custom roles defined \u2014 no violations possible.",
+      "rationale": "Custom roles with broad privilege violate least privilege.",
+      "actual": "No custom roles defined",
+      "expected": "Custom roles have scoped, minimal privileges",
+      "remediation": "When creating custom roles, apply least privilege principles.",
+      "references": [
+        "https://www.mongodb.com/docs/manual/core/security-user-defined-roles/"
+      ],
+      "category": "Authorization",
+      "evidence_type": "runtime-config",
+      "evidence": [
+        {
+          "source": "getRoles",
+          "value": "no custom roles",
+          "command": "db.getRoles({showBuiltinRoles: false})"
+        }
+      ],
+      "cve_ids": [],
+      "kev_score": "",
+      "cve_remediation": "",
+      "local_path": ""
+    },
+    {
+      "check_id": "MO-LOG-003",
+      "title": "MongoDB log verbosity must be sufficient for security event detection",
+      "status": "PASS",
+      "severity": "MEDIUM",
+      "benchmark_control_id": "6.3",
+      "cis_id": "draft-6.3",
+      "fedramp_control": "AU-12",
+      "nist_800_53_controls": [
+        "AU-12",
+        "AU-2"
+      ],
+      "nist_800_171": [
+        "3.3.1",
+        "3.3.2"
+      ],
+      "cmmc_level": 2,
+      "mitre_attack": [
+        "T1562.001"
+      ],
+      "mitre_d3fend": [
+        "D3-ALCA"
+      ],
+      "description": "MongoDB's log verbosity must be configured to capture authentication failures, access control events, and administrative operations. Quiet mode must be disabled.",
+      "rationale": "Insufficient log verbosity prevents detection of brute force attacks, unauthorized access attempts, and privilege escalation. NIST SP 800-53 AU-12 requires the IS to generate audit records for events defined in AU-2. Quiet mode suppresses many such events.",
+      "actual": "verbosity=0, quiet=False, accessControl.verbosity=-1, command.verbosity=-1",
+      "expected": "systemLog.quiet=false, verbosity >= 0",
+      "remediation": "Configure adequate log verbosity in mongod.conf: systemLog:\\n  quiet: false\\n  verbosity: 0\\n  component:\\n    accessControl:\\n      verbosity: 1\\n    command:\\n      verbosity: 1",
+      "references": [
+        "https://www.mongodb.com/docs/manual/reference/log-messages/",
+        "https://www.mongodb.com/docs/manual/reference/configuration-options/#systemlog-options",
+        "CIS MongoDB Container Benchmark v1.0 \u00a76.3",
+        "NIST SP 800-53 Rev 5 AU-12"
+      ],
+      "category": "Logging",
+      "evidence_type": "runtime-config",
+      "evidence": [
+        {
+          "source": "getCmdLineOpts.parsed.systemLog",
+          "value": {
+            "verbosity": 0,
+            "quiet": false,
+            "component": {}
+          },
+          "command": "db.adminCommand({getCmdLineOpts: 1})"
+        }
+      ],
+      "cve_ids": [],
+      "kev_score": "",
+      "cve_remediation": "",
+      "local_path": ""
+    },
+    {
+      "check_id": "MO-AUTH-003",
+      "title": "Replica set members must use keyFile or x.509 for inter-member authentication",
+      "status": "SKIP",
+      "severity": "INFO",
+      "benchmark_control_id": "2.3",
+      "cis_id": "draft-2.3",
+      "fedramp_control": "IA-3",
+      "nist_800_53_controls": [
+        "IA-3",
+        "SC-8"
+      ],
+      "nist_800_171": [
+        "3.5.2",
+        "3.13.8"
+      ],
+      "cmmc_level": 2,
+      "mitre_attack": [
+        "T1078",
+        "T1557"
+      ],
+      "mitre_d3fend": [
+        "D3-MH"
+      ],
+      "description": "This instance is not configured as a replica set member \u2014 check not applicable.",
+      "rationale": "Inter-member authentication controls apply only to replica set deployments.",
+      "actual": "replSetName not configured (standalone instance)",
+      "expected": "N/A \u2014 not a replica set",
+      "remediation": "If deploying as a replica set, configure keyFile or x.509 before adding members.",
+      "references": [
+        "https://www.mongodb.com/docs/manual/core/security-internal-authentication/"
+      ],
+      "category": "Authentication",
+      "evidence_type": "runtime-config",
+      "evidence": [
+        {
+          "source": "getCmdLineOpts.parsed.replication",
+          "value": {
+            "replSetName": ""
+          },
+          "command": "db.adminCommand({getCmdLineOpts: 1})"
+        }
+      ],
+      "cve_ids": [],
+      "kev_score": "",
+      "cve_remediation": "",
+      "local_path": ""
+    },
+    {
+      "check_id": "MO-ENC-002",
+      "title": "TLS must be used for replica set inter-member communication",
+      "status": "SKIP",
+      "severity": "INFO",
+      "benchmark_control_id": "3.2",
+      "cis_id": "draft-3.2",
+      "fedramp_control": "SC-8",
+      "nist_800_53_controls": [
+        "SC-8",
+        "SC-13"
+      ],
+      "nist_800_171": [
+        "3.13.8"
+      ],
+      "cmmc_level": 2,
+      "mitre_attack": [
+        "T1040"
+      ],
+      "mitre_d3fend": [
+        "D3-ET"
+      ],
+      "description": "Not a replica set member \u2014 replication TLS check not applicable.",
+      "rationale": "Replication encryption controls apply only to replica set deployments.",
+      "actual": "replSetName not configured (standalone)",
+      "expected": "N/A \u2014 not a replica set",
+      "remediation": "If deploying a replica set, enable TLS for all members.",
+      "references": [
+        "https://www.mongodb.com/docs/manual/tutorial/configure-ssl/"
+      ],
+      "category": "Encryption",
+      "evidence_type": "runtime-config",
+      "evidence": [
+        {
+          "source": "getCmdLineOpts.parsed.replication",
+          "value": {
+            "replSetName": ""
+          },
+          "command": "db.adminCommand({getCmdLineOpts: 1})"
+        }
+      ],
+      "cve_ids": [],
+      "kev_score": "",
+      "cve_remediation": "",
+      "local_path": ""
+    },
+    {
+      "check_id": "MO-ENC-004",
+      "title": "TLS CA certificate file must be configured for certificate validation",
+      "status": "SKIP",
+      "severity": "INFO",
+      "benchmark_control_id": "3.4",
+      "cis_id": "draft-3.4",
+      "fedramp_control": "SC-8",
+      "nist_800_53_controls": [
+        "SC-8",
+        "IA-3"
+      ],
+      "nist_800_171": [
+        "3.13.8",
+        "3.5.2"
+      ],
+      "cmmc_level": 2,
+      "mitre_attack": [
+        "T1557"
+      ],
+      "mitre_d3fend": [
+        "D3-ET",
+        "D3-MH"
+      ],
+      "description": "TLS is not enabled \u2014 CA file check not applicable.",
+      "rationale": "CA file validation requires TLS to be enabled.",
+      "actual": "TLS not enabled",
+      "expected": "N/A \u2014 enable TLS first (MO-ENC-001)",
+      "remediation": "Enable TLS (see MO-ENC-001) then configure a CA file.",
+      "references": [
+        "https://www.mongodb.com/docs/manual/tutorial/configure-ssl/"
+      ],
+      "category": "Encryption",
+      "evidence_type": "runtime-config",
+      "evidence": [
+        {
+          "source": "getCmdLineOpts.parsed.net.tls.mode",
+          "value": "",
+          "command": "db.adminCommand({getCmdLineOpts: 1})"
+        }
+      ],
+      "cve_ids": [],
+      "kev_score": "",
+      "cve_remediation": "",
+      "local_path": ""
+    },
+    {
+      "check_id": "MO-AUTHZ-002",
+      "title": "Application service accounts must not have root or superuser roles",
+      "status": "WARN",
+      "severity": "CRITICAL",
+      "benchmark_control_id": "5.2",
+      "cis_id": "draft-5.2",
+      "fedramp_control": "AC-6",
+      "nist_800_53_controls": [
+        "AC-6",
+        "AC-3",
+        "AC-2"
+      ],
+      "nist_800_171": [
+        "3.1.5",
+        "3.1.6"
+      ],
+      "cmmc_level": 1,
+      "mitre_attack": [
+        "T1078"
+      ],
+      "mitre_d3fend": [
+        "D3-RBAC"
+      ],
+      "description": "Application service accounts should have only the roles required for their function \u2014 typically readWrite on specific databases. They must not be assigned root, dbAdminAnyDatabase, or other superuser roles.",
+      "rationale": "Compromise of an application account with root access gives an attacker full control of all MongoDB data. Application accounts should follow least privilege to contain the blast radius of a compromise. NIST SP 800-53 AC-6(1) requires least privilege for all accounts.",
+      "actual": "No users found \u2014 cannot verify application account roles",
+      "expected": "Application accounts limited to readWrite or read on specific databases",
+      "remediation": "Assign minimal roles to application accounts: db.createUser({user: 'app', pwd: passwordPrompt(), roles: [{role: 'readWrite', db: 'appdb'}]}) Remove excess roles: db.revokeRolesFromUser('<user>', [<roles>])",
+      "references": [
+        "https://www.mongodb.com/docs/manual/reference/built-in-roles/",
+        "https://www.mongodb.com/docs/manual/core/authorization/",
+        "CIS MongoDB Container Benchmark v1.0 \u00a75.2",
+        "NIST SP 800-53 Rev 5 AC-6(1)"
+      ],
+      "category": "Authorization",
+      "evidence_type": "runtime-config",
+      "evidence": [
+        {
+          "source": "getUsers.app_account_roles",
+          "value": {
+            "app_accounts_with_root": [],
+            "app_accounts_with_broad_roles": []
+          },
+          "command": "db.getUsers({showCredentials: true})"
+        }
+      ],
+      "cve_ids": [],
+      "kev_score": "",
+      "cve_remediation": "",
+      "local_path": ""
+    },
+    {
+      "check_id": "MO-NET-001",
+      "title": "MongoDB must not bind to all network interfaces (0.0.0.0)",
+      "status": "WARN",
+      "severity": "CRITICAL",
+      "benchmark_control_id": "4.1",
+      "cis_id": "draft-4.1",
+      "fedramp_control": "SC-7",
+      "nist_800_53_controls": [
+        "SC-7",
+        "SC-7(5)"
+      ],
+      "nist_800_171": [
+        "3.13.1",
+        "3.13.5"
+      ],
+      "cmmc_level": 1,
+      "mitre_attack": [
+        "T1133",
+        "T1190"
+      ],
+      "mitre_d3fend": [
+        "D3-NI",
+        "D3-NTF"
+      ],
+      "description": "MongoDB must only listen on specific network interfaces. Binding to 0.0.0.0 or setting bindIpAll: true exposes MongoDB on all network interfaces including untrusted ones.",
+      "rationale": "A broad bind address exposes the MongoDB port to every network interface, including external interfaces. This significantly increases the attack surface. NIST SP 800-53 SC-7 requires boundary protection limiting exposure to only necessary interfaces.",
+      "actual": "net.bindIp not explicitly configured (default may be 0.0.0.0 in older versions)",
+      "expected": "net.bindIp restricted to 127.0.0.1 or specific trusted IPs",
+      "remediation": "Configure mongod.conf: net:\\n  bindIp: 127.0.0.1,<internal_ip> Remove net.bindIpAll: true from configuration. Use firewall rules in addition to bind address restrictions.",
+      "references": [
+        "https://www.mongodb.com/docs/manual/reference/configuration-options/#net.bindIp",
+        "CIS MongoDB Container Benchmark v1.0 \u00a74.1",
+        "NIST SP 800-53 Rev 5 SC-7"
+      ],
+      "category": "Network",
+      "evidence_type": "runtime-config",
+      "evidence": [
+        {
+          "source": "getCmdLineOpts.parsed.net.bindIp",
+          "value": {
+            "bindIp": "",
+            "bindIpAll": false,
+            "parsed_addrs": []
+          },
+          "command": "db.adminCommand({getCmdLineOpts: 1})"
+        }
+      ],
+      "cve_ids": [],
+      "kev_score": "",
+      "cve_remediation": "",
+      "local_path": ""
+    },
+    {
+      "check_id": "MO-AUTH-002",
+      "title": "SCRAM-SHA-256 authentication mechanism required",
+      "status": "WARN",
+      "severity": "HIGH",
+      "benchmark_control_id": "2.2",
+      "cis_id": "draft-2.2",
+      "fedramp_control": "IA-5",
+      "nist_800_53_controls": [
+        "IA-5",
+        "SC-13"
+      ],
+      "nist_800_171": [
+        "3.5.3",
+        "3.5.10"
+      ],
+      "cmmc_level": 2,
+      "mitre_attack": [
+        "T1110",
+        "T1552"
+      ],
+      "mitre_d3fend": [
+        "D3-SPP"
+      ],
+      "description": "MongoDB user accounts should use SCRAM-SHA-256 as their authentication mechanism. SCRAM-SHA-1 is deprecated and considered weaker.",
+      "rationale": "SCRAM-SHA-256 uses SHA-256 as the hash function, providing stronger cryptographic guarantees than SCRAM-SHA-1 which uses SHA-1 (deprecated). NIST SP 800-53 IA-5 requires the use of strong authentication mechanisms.",
+      "actual": "No users found \u2014 authentication mechanism cannot be verified",
+      "expected": "All users configured with SCRAM-SHA-256 mechanism",
+      "remediation": "Update user authentication to SCRAM-SHA-256: db.updateUser('<username>', {mechanisms: ['SCRAM-SHA-256'], pwd: '<password>'}) Set scramIterationCount in security.authMechanisms. Remove SCRAM-SHA-1 from authenticationMechanisms server parameter.",
+      "references": [
+        "https://www.mongodb.com/docs/manual/core/security-scram/",
+        "CIS MongoDB Container Benchmark v1.0 \u00a72.2",
+        "NIST SP 800-53 Rev 5 IA-5(1)"
+      ],
+      "category": "Authentication",
+      "evidence_type": "runtime-config",
+      "evidence": [
+        {
+          "source": "getUsers.credentials",
+          "value": {
+            "sha1_only_users": [],
+            "sha256_users_count": 0
+          },
+          "command": "db.getUsers({showCredentials: true})"
+        }
+      ],
+      "cve_ids": [],
+      "kev_score": "",
+      "cve_remediation": "",
+      "local_path": ""
+    },
+    {
+      "check_id": "MO-AUTHZ-001",
+      "title": "Least privilege \u2014 root role restricted to administrators only",
+      "status": "WARN",
+      "severity": "HIGH",
+      "benchmark_control_id": "5.1",
+      "cis_id": "draft-5.1",
+      "fedramp_control": "AC-6",
+      "nist_800_53_controls": [
+        "AC-6",
+        "AC-3",
+        "AC-2"
+      ],
+      "nist_800_171": [
+        "3.1.1",
+        "3.1.2",
+        "3.1.5"
+      ],
+      "cmmc_level": 1,
+      "mitre_attack": [
+        "T1078",
+        "T1068"
+      ],
+      "mitre_d3fend": [
+        "D3-RBAC",
+        "D3-UAP"
+      ],
+      "description": "The MongoDB root role grants unrestricted access to all resources. Only designated system administrators should be assigned this role, and only when absolutely necessary.",
+      "rationale": "Assigning the root role to non-administrative accounts violates the principle of least privilege. If any such account is compromised, the attacker gains full control over all databases. NIST SP 800-53 AC-6 requires users be granted only the privileges needed for their function.",
+      "actual": "No users found \u2014 cannot verify role assignments",
+      "expected": "root/__system roles assigned only to designated admin accounts",
+      "remediation": "Review all users with root role: db.getUsers() For application accounts, assign minimal roles: readWrite, read. Remove root role from non-admin accounts: db.revokeRolesFromUser('<user>', [{role: 'root', db: 'admin'}])",
+      "references": [
+        "https://www.mongodb.com/docs/manual/reference/built-in-roles/#root",
+        "https://www.mongodb.com/docs/manual/core/authorization/",
+        "CIS MongoDB Container Benchmark v1.0 \u00a75.1",
+        "NIST SP 800-53 Rev 5 AC-6"
+      ],
+      "category": "Authorization",
+      "evidence_type": "runtime-config",
+      "evidence": [
+        {
+          "source": "getUsers.root_role_assignments",
+          "value": {
+            "root_users": [],
+            "total_users": 0
+          },
+          "command": "db.getUsers({showCredentials: true})"
+        }
+      ],
+      "cve_ids": [],
+      "kev_score": "",
+      "cve_remediation": "",
+      "local_path": ""
+    },
+    {
+      "check_id": "MO-CONT-003",
+      "title": "Verify dangerous Linux capabilities are not granted to the MongoDB container",
+      "status": "WARN",
+      "severity": "HIGH",
+      "benchmark_control_id": "7.3",
+      "cis_id": "draft-7.3",
+      "fedramp_control": "CM-7",
+      "nist_800_53_controls": [
+        "CM-7",
+        "AC-6"
+      ],
+      "nist_800_171": [
+        "3.4.6",
+        "3.4.7"
+      ],
+      "cmmc_level": 2,
+      "mitre_attack": [
+        "T1611"
+      ],
+      "mitre_d3fend": [
+        "D3-CH",
+        "D3-PH"
+      ],
+      "description": "MongoDB does not require elevated Linux capabilities. Dropping ALL capabilities and adding none is the expected hardened posture.",
+      "rationale": "Linux capabilities granularly grant root-like privileges. Capabilities such as SYS_ADMIN, NET_ADMIN, and NET_RAW significantly expand the container attack surface beyond what MongoDB requires.",
+      "actual": "cap_add=[], cap_drop=[]",
+      "expected": "cap_drop=[ALL], cap_add=[] (or empty)",
+      "remediation": "Add 'drop: [ALL]' to capabilities in the container securityContext (or --cap-drop ALL for docker run). Do not add any capabilities unless a specific, documented operational requirement exists.",
+      "references": [
+        "CIS Docker Benchmark v1.6 \u00a75.3",
+        "CIS Kubernetes Benchmark v1.8 \u00a75.2.8",
+        "NIST SP 800-190 \u00a74.4.2"
+      ],
+      "category": "Container",
+      "evidence_type": "container-config",
+      "evidence": [
+        {
+          "source": "container.docker.capabilities",
+          "value": {
+            "cap_add": [],
+            "cap_drop": []
+          },
+          "command": "docker inspect mongo-vulnerable"
+        }
+      ],
+      "cve_ids": [],
+      "kev_score": "",
+      "cve_remediation": "",
+      "local_path": ""
+    },
+    {
+      "check_id": "MO-ENC-003",
+      "title": "TLS must use strong cipher suites (TLS 1.2+ minimum)",
+      "status": "WARN",
+      "severity": "HIGH",
+      "benchmark_control_id": "3.3",
+      "cis_id": "draft-3.3",
+      "fedramp_control": "SC-13",
+      "nist_800_53_controls": [
+        "SC-13",
+        "SC-8"
+      ],
+      "nist_800_171": [
+        "3.13.10"
+      ],
+      "cmmc_level": 2,
+      "mitre_attack": [
+        "T1040",
+        "T1557"
+      ],
+      "mitre_d3fend": [
+        "D3-ET",
+        "D3-ACH"
+      ],
+      "description": "MongoDB TLS configuration should disable deprecated protocols (TLS 1.0, TLS 1.1) and must not allow invalid certificates or hostnames.",
+      "rationale": "TLS 1.0 and 1.1 have known vulnerabilities (POODLE, BEAST, CRIME). Disabling certificate and hostname validation removes the authentication benefit of TLS and exposes the connection to MITM attacks. NIST SP 800-53 SC-13 requires FIPS-validated or NSA-approved cryptography.",
+      "actual": "disabledProtocols not configured (TLS 1.0/1.1 may be allowed)",
+      "expected": "disabledProtocols includes TLS1_0,TLS1_1; allowInvalidCertificates=false",
+      "remediation": "Configure mongod.conf: net:\\n  tls:\\n    disabledProtocols: TLS1_0,TLS1_1\\n    allowInvalidCertificates: false\\n    allowInvalidHostnames: false",
+      "references": [
+        "https://www.mongodb.com/docs/manual/reference/configuration-options/#net.tls.disabledProtocols",
+        "CIS MongoDB Container Benchmark v1.0 \u00a73.3",
+        "NIST SP 800-53 Rev 5 SC-13"
+      ],
+      "category": "Encryption",
+      "evidence_type": "runtime-config",
+      "evidence": [
+        {
+          "source": "getCmdLineOpts.parsed.net.tls",
+          "value": {
+            "disabledProtocols": "",
+            "allowInvalidCertificates": false,
+            "allowInvalidHostnames": false
+          },
+          "command": "db.adminCommand({getCmdLineOpts: 1})"
+        }
+      ],
+      "cve_ids": [],
+      "kev_score": "",
+      "cve_remediation": "",
+      "local_path": ""
+    },
+    {
+      "check_id": "MO-ENC-005",
+      "title": "Encryption at rest must be enabled for data protection",
+      "status": "WARN",
+      "severity": "HIGH",
+      "benchmark_control_id": "3.5",
+      "cis_id": "draft-3.5",
+      "fedramp_control": "SC-28",
+      "nist_800_53_controls": [
+        "SC-28",
+        "SC-28(1)"
+      ],
+      "nist_800_171": [
+        "3.13.16"
+      ],
+      "cmmc_level": 2,
+      "mitre_attack": [
+        "T1005",
+        "T1025"
+      ],
+      "mitre_d3fend": [
+        "D3-DAE"
+      ],
+      "description": "MongoDB Enterprise supports native encryption at rest via the WiredTiger storage engine. For Community Edition, filesystem-level encryption (LUKS, dm-crypt) should be used instead.",
+      "rationale": "Encryption at rest protects data from physical media theft and cloud storage access. NIST SP 800-53 SC-28 requires protection of information at rest. This is required for FedRAMP High and many CMMC Level 2+ deployments.",
+      "actual": "enableEncryption=False (MongoDB Enterprise required for native encryption)",
+      "expected": "security.enableEncryption=true (Enterprise) or filesystem encryption (LUKS/dm-crypt) confirmed",
+      "remediation": "For MongoDB Enterprise: add to mongod.conf: security:\\n  enableEncryption: true\\n  encryptionKeyFile: /etc/mongodb/encryption.key For Community Edition: use LUKS disk encryption or cloud provider KMS. For KMIP key management: configure security.kmip section.",
+      "references": [
+        "https://www.mongodb.com/docs/manual/core/security-encryption-at-rest/",
+        "https://www.mongodb.com/docs/manual/tutorial/configure-encryption/",
+        "CIS MongoDB Container Benchmark v1.0 \u00a73.5",
+        "NIST SP 800-53 Rev 5 SC-28"
+      ],
+      "category": "Encryption",
+      "evidence_type": "runtime-config",
+      "evidence": [
+        {
+          "source": "getCmdLineOpts.parsed.security.encryption",
+          "value": {
+            "enableEncryption": false,
+            "encryptionKeyFile": "",
+            "kmip_configured": false
+          },
+          "command": "db.adminCommand({getCmdLineOpts: 1})"
+        }
+      ],
+      "cve_ids": [],
+      "kev_score": "",
+      "cve_remediation": "",
+      "local_path": ""
+    },
+    {
+      "check_id": "MO-LOG-001",
+      "title": "MongoDB audit logging must be enabled (Enterprise feature)",
+      "status": "WARN",
+      "severity": "HIGH",
+      "benchmark_control_id": "6.1",
+      "cis_id": "draft-6.1",
+      "fedramp_control": "AU-2",
+      "nist_800_53_controls": [
+        "AU-2",
+        "AU-12",
+        "AU-3"
+      ],
+      "nist_800_171": [
+        "3.3.1",
+        "3.3.2"
+      ],
+      "cmmc_level": 2,
+      "mitre_attack": [
+        "T1562.001"
+      ],
+      "mitre_d3fend": [
+        "D3-ALCA"
+      ],
+      "description": "MongoDB Enterprise supports audit logging that captures database operations, authentication events, and administrative actions. This is required for regulated environments.",
+      "rationale": "Audit logs provide the evidence needed to detect unauthorized access, investigate security incidents, and demonstrate compliance. NIST SP 800-53 AU-2 requires that organizations determine what events need to be audited. FedRAMP requires comprehensive audit logging.",
+      "actual": "security.auditLog.destination not configured (MongoDB Enterprise required for native audit logging)",
+      "expected": "security.auditLog.destination=file or syslog",
+      "remediation": "For MongoDB Enterprise, configure audit logging in mongod.conf: security:\\n  auditLog:\\n    destination: file\\n    format: JSON\\n    path: /var/log/mongodb/audit.json For Community Edition, implement external audit logging via application layer or use MongoDB Atlas which provides built-in auditing.",
+      "references": [
+        "https://www.mongodb.com/docs/manual/core/auditing/",
+        "https://www.mongodb.com/docs/manual/tutorial/configure-audit-filters/",
+        "CIS MongoDB Container Benchmark v1.0 \u00a76.1",
+        "NIST SP 800-53 Rev 5 AU-2"
+      ],
+      "category": "Logging",
+      "evidence_type": "runtime-config",
+      "evidence": [
+        {
+          "source": "getCmdLineOpts.parsed.security.auditLog",
+          "value": {
+            "destination": "",
+            "format": "",
+            "path": ""
+          },
+          "command": "db.adminCommand({getCmdLineOpts: 1})"
+        }
+      ],
+      "cve_ids": [],
+      "kev_score": "",
+      "cve_remediation": "",
+      "local_path": ""
+    },
+    {
+      "check_id": "MO-LOG-004",
+      "title": "MongoDB log rotation must be configured",
+      "status": "WARN",
+      "severity": "LOW",
+      "benchmark_control_id": "6.4",
+      "cis_id": "draft-6.4",
+      "fedramp_control": "AU-11",
+      "nist_800_53_controls": [
+        "AU-11",
+        "AU-9"
+      ],
+      "nist_800_171": [
+        "3.3.1"
+      ],
+      "cmmc_level": 2,
+      "mitre_attack": [
+        "T1562.001"
+      ],
+      "mitre_d3fend": [
+        "D3-ALCA"
+      ],
+      "description": "MongoDB log files must be rotated to prevent disk exhaustion and to ensure log availability. Log rotation can be configured natively or via external tools like logrotate.",
+      "rationale": "Unrotated log files can grow indefinitely, leading to disk exhaustion which may cause MongoDB to halt. Log rotation also ensures logs are archived and available for audit. NIST SP 800-53 AU-11 requires log retention and availability for a defined period.",
+      "actual": "Log rotation not explicitly configured",
+      "expected": "systemLog.logRotate configured or external logrotate in use",
+      "remediation": "Configure log rotation in mongod.conf: systemLog:\\n  logRotate: reopen Or configure external log rotation with logrotate: /var/log/mongodb/*.log { daily rotate 30 compress missingok sharedscripts postrotate kill -SIGUSR1 $(cat /var/run/mongodb/mongod.pid) endscript }",
+      "references": [
+        "https://www.mongodb.com/docs/manual/reference/configuration-options/#systemlog-options",
+        "https://www.mongodb.com/docs/manual/tutorial/rotate-log-files/",
+        "CIS MongoDB Container Benchmark v1.0 \u00a76.4",
+        "NIST SP 800-53 Rev 5 AU-11"
+      ],
+      "category": "Logging",
+      "evidence_type": "runtime-config",
+      "evidence": [
+        {
+          "source": "getCmdLineOpts.parsed.systemLog.logRotate",
+          "value": {
+            "logRotate": "",
+            "logRotateSizeThreshold": 0,
+            "destination": ""
+          },
+          "command": "db.adminCommand({getCmdLineOpts: 1})"
+        }
+      ],
+      "cve_ids": [],
+      "kev_score": "",
+      "cve_remediation": "",
+      "local_path": ""
+    },
+    {
+      "check_id": "MO-NET-002",
+      "title": "MongoDB should not use the default port 27017",
+      "status": "WARN",
+      "severity": "LOW",
+      "benchmark_control_id": "4.2",
+      "cis_id": "draft-4.2",
+      "fedramp_control": null,
+      "nist_800_53_controls": [
+        "CM-7"
+      ],
+      "nist_800_171": [
+        "3.4.6"
+      ],
+      "cmmc_level": 2,
+      "mitre_attack": [
+        "T1046"
+      ],
+      "mitre_d3fend": [
+        "D3-ACH"
+      ],
+      "description": "MongoDB listens on port 27017 by default. Using a non-default port provides minor security through obscurity and reduces automated scan exposure.",
+      "rationale": "Port 27017 is well-known and is targeted by automated scanners and MongoDB-specific attack tools. Changing the default port adds a layer of defense. This is a low-severity finding since port changes alone are not a security control.",
+      "actual": "net.port=27017 (default port in use)",
+      "expected": "net.port set to a non-default value",
+      "remediation": "Consider changing the port in mongod.conf: net:\\n  port: <non-default-port> Ensure firewall rules are updated. Note: port security through obscurity is supplementary \u2014 proper authentication and network controls are primary.",
+      "references": [
+        "https://www.mongodb.com/docs/manual/reference/configuration-options/#net.port",
+        "CIS MongoDB Container Benchmark v1.0 \u00a74.2"
+      ],
+      "category": "Network",
+      "evidence_type": "runtime-config",
+      "evidence": [
+        {
+          "source": "getCmdLineOpts.parsed.net.port",
+          "value": 27017,
+          "command": "db.adminCommand({getCmdLineOpts: 1})"
+        }
+      ],
+      "cve_ids": [],
+      "kev_score": "",
+      "cve_remediation": "",
+      "local_path": ""
+    },
+    {
+      "check_id": "MO-CONT-004",
+      "title": "Verify MongoDB container root filesystem is mounted read-only",
+      "status": "WARN",
+      "severity": "MEDIUM",
+      "benchmark_control_id": "7.4",
+      "cis_id": "draft-7.4",
+      "fedramp_control": "CM-7",
+      "nist_800_53_controls": [
+        "CM-7",
+        "SC-28"
+      ],
+      "nist_800_171": [
+        "3.4.2"
+      ],
+      "cmmc_level": 2,
+      "mitre_attack": [
+        "T1611",
+        "T1014"
+      ],
+      "mitre_d3fend": [
+        "D3-CH",
+        "D3-PH"
+      ],
+      "description": "A read-only root filesystem prevents attackers from persisting changes to the container image layer at runtime.",
+      "rationale": "If an attacker achieves RCE inside the container, a writable root filesystem allows them to install backdoors, modify MongoDB binaries, or alter configuration. MongoDB data should live on a dedicated mount, not the root filesystem.",
+      "actual": "ReadonlyRootfs=False",
+      "expected": "ReadonlyRootfs=True",
+      "remediation": "Set readOnlyRootFilesystem: true in the container securityContext (or --read-only for docker run). Mount /data/db and /tmp as writable volumes if MongoDB needs them.",
+      "references": [
+        "CIS Docker Benchmark v1.6 \u00a75.12",
+        "CIS Kubernetes Benchmark v1.8 \u00a75.2.4",
+        "NIST SP 800-190 \u00a74.4.3"
+      ],
+      "category": "Container",
+      "evidence_type": "container-config",
+      "evidence": [
+        {
+          "source": "container.docker.read_only_rootfs",
+          "value": false,
+          "command": "docker inspect mongo-vulnerable"
+        }
+      ],
+      "cve_ids": [],
+      "kev_score": "",
+      "cve_remediation": "",
+      "local_path": ""
+    },
+    {
+      "check_id": "MO-LOG-002",
+      "title": "MongoDB systemLog destination must be explicitly configured",
+      "status": "WARN",
+      "severity": "MEDIUM",
+      "benchmark_control_id": "6.2",
+      "cis_id": "draft-6.2",
+      "fedramp_control": "AU-3",
+      "nist_800_53_controls": [
+        "AU-3",
+        "AU-9"
+      ],
+      "nist_800_171": [
+        "3.3.1"
+      ],
+      "cmmc_level": 2,
+      "mitre_attack": [
+        "T1562.001"
+      ],
+      "mitre_d3fend": [
+        "D3-ALCA"
+      ],
+      "description": "MongoDB's systemLog must be directed to a file or syslog destination. Log append mode should be enabled to preserve log history. Quiet mode should be disabled to ensure sufficient detail.",
+      "rationale": "Logs directed only to stdout in containers may be lost after container restart. A configured log destination ensures log persistence and enables centralized log management. NIST SP 800-53 AU-3 requires audit record content to be sufficient for reconstructing events.",
+      "actual": "systemLog.destination not configured (logs may go to stdout only)",
+      "expected": "systemLog.destination=file, logAppend=true, quiet=false",
+      "remediation": "Configure systemLog in mongod.conf: systemLog:\\n  destination: file\\n  path: /var/log/mongodb/mongod.log\\n  logAppend: true\\n  quiet: false",
+      "references": [
+        "https://www.mongodb.com/docs/manual/reference/configuration-options/#systemlog-options",
+        "CIS MongoDB Container Benchmark v1.0 \u00a76.2",
+        "NIST SP 800-53 Rev 5 AU-3"
+      ],
+      "category": "Logging",
+      "evidence_type": "runtime-config",
+      "evidence": [
+        {
+          "source": "getCmdLineOpts.parsed.systemLog",
+          "value": {
+            "destination": "",
+            "path": "",
+            "logAppend": false,
+            "quiet": false
+          },
+          "command": "db.adminCommand({getCmdLineOpts: 1})"
+        }
+      ],
+      "cve_ids": [],
+      "kev_score": "",
+      "cve_remediation": "",
+      "local_path": ""
+    }
+  ]
+}

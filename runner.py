@@ -31,6 +31,7 @@ class MongoRunner:
     verbose: bool = False
     last_error: Optional[str] = None
     command_log: list[dict] = field(default_factory=list)
+    _shell_type: Optional[str] = None  # 'mongo' or 'mongosh', detected on first use
 
     def _connection_string(self) -> str:
         """Build a MongoDB connection string."""
@@ -69,20 +70,72 @@ class MongoRunner:
         })
         return res
 
-    def mongosh_eval(self, db: str, script: str) -> subprocess.CompletedProcess:
-        """Run a mongosh --eval script against a specific database."""
-        conn = self._connection_string().replace(f"/{self.auth_db}", f"/{db}")
+    def _detect_shell(self) -> str:
+        """Detect which MongoDB shell is available: 'mongo' or 'mongosh'."""
+        if self._shell_type:
+            return self._shell_type
+        
+        # Try mongosh first (modern MongoDB >=6.0)
         if self.mode == "direct":
-            cmd = ["mongosh", conn, "--quiet", "--json=relaxed", "--eval", script]
+            test_cmd = ["mongosh", "--version"]
         elif self.mode == "docker":
             if not self.container:
                 raise ValueError("--container is required for docker mode")
-            cmd = ["docker", "exec", self.container, "mongosh", conn, "--quiet", "--json=relaxed", "--eval", script]
+            test_cmd = ["docker", "exec", self.container, "sh", "-c", "command -v mongosh"]
         elif self.mode == "kubectl":
             if not self.pod:
                 raise ValueError("--pod is required for kubectl mode")
-            cmd = ["kubectl", "exec", "-n", self.namespace, self.pod, "--",
-                   "mongosh", conn, "--quiet", "--json=relaxed", "--eval", script]
+            test_cmd = ["kubectl", "exec", "-n", self.namespace, self.pod, "--",
+                       "sh", "-c", "command -v mongosh"]
+        else:
+            raise ValueError(f"Unsupported mode: {self.mode!r}")
+        
+        res = self.exec(test_cmd)
+        if res.returncode == 0:
+            self._shell_type = "mongosh"
+            return "mongosh"
+        
+        # Fall back to legacy mongo shell (MongoDB <6.0)
+        if self.mode == "direct":
+            test_cmd = ["mongo", "--version"]
+        elif self.mode == "docker":
+            test_cmd = ["docker", "exec", self.container, "sh", "-c", "command -v mongo"]
+        elif self.mode == "kubectl":
+            test_cmd = ["kubectl", "exec", "-n", self.namespace, self.pod, "--",
+                       "sh", "-c", "command -v mongo"]
+        
+        res = self.exec(test_cmd)
+        if res.returncode == 0:
+            self._shell_type = "mongo"
+            return "mongo"
+        
+        # Default to mongosh if detection fails
+        self._shell_type = "mongosh"
+        return "mongosh"
+
+    def mongosh_eval(self, db: str, script: str) -> subprocess.CompletedProcess:
+        """Run a mongo/mongosh --eval script against a specific database."""
+        shell = self._detect_shell()
+        conn = self._connection_string().replace(f"/{self.auth_db}", f"/{db}")
+        
+        # Build shell-specific command
+        if shell == "mongosh":
+            # Modern mongosh (MongoDB 6.0+)
+            shell_args = [conn, "--quiet", "--json=relaxed", "--eval", script]
+        else:
+            # Legacy mongo shell (MongoDB <6.0)
+            shell_args = [conn, "--quiet", "--eval", script]
+        
+        if self.mode == "direct":
+            cmd = [shell] + shell_args
+        elif self.mode == "docker":
+            if not self.container:
+                raise ValueError("--container is required for docker mode")
+            cmd = ["docker", "exec", self.container, shell] + shell_args
+        elif self.mode == "kubectl":
+            if not self.pod:
+                raise ValueError("--pod is required for kubectl mode")
+            cmd = ["kubectl", "exec", "-n", self.namespace, self.pod, "--", shell] + shell_args
         else:
             raise ValueError(f"Unsupported mode: {self.mode!r}")
         return self.exec(cmd)
@@ -128,9 +181,12 @@ class MongoRunner:
         result = self.admin_command("db.getUsers({showCredentials: true})")
         if result is None:
             return []
-        users = result.get("users", [])
-        if isinstance(users, list):
-            return users
+        if isinstance(result, list):
+            return result
+        if isinstance(result, dict):
+            users = result.get("users", [])
+            if isinstance(users, list):
+                return users
         return []
 
     def get_roles(self) -> list[dict]:
@@ -138,9 +194,12 @@ class MongoRunner:
         result = self.admin_command("db.getRoles({showBuiltinRoles: false})")
         if result is None:
             return []
-        roles = result.get("roles", [])
-        if isinstance(roles, list):
-            return roles
+        if isinstance(result, list):
+            return result
+        if isinstance(result, dict):
+            roles = result.get("roles", [])
+            if isinstance(roles, list):
+                return roles
         return []
 
     def get_replica_set_config(self) -> dict:

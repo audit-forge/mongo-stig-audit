@@ -15,7 +15,7 @@ Performs 25+ automated security checks against MongoDB instances running in Dock
 ## What It Does
 
 - Runs 25+ security checks across 7 categories (Authentication, Encryption, Network, Authorization, Logging, Container, Version)
-- Connects to MongoDB via `mongosh` (docker exec, kubectl exec, or direct)
+- Connects to MongoDB via `mongosh` or legacy `mongo` shell depending on what the target runtime provides (docker exec, kubectl exec, or direct)
 - Collects evidence from `getCmdLineOpts`, `getUsers`, `getRoles`, and container runtime inspection
 - Scans for known CVEs via NVD API v2 and CISA Known Exploited Vulnerabilities (KEV) catalog
 - Outputs: terminal report, JSON, SARIF 2.1.0, CSV, and evidence bundle (zip)
@@ -26,7 +26,7 @@ Performs 25+ automated security checks against MongoDB instances running in Dock
 ## Requirements
 
 - Python 3.9+
-- `mongosh` (MongoDB Shell) installed in the container or on the host
+- `mongosh` or legacy `mongo` shell installed in the container or on the host
 - Docker (for `--mode docker`) or kubectl (for `--mode kubectl`)
 - No Python package dependencies — uses standard library only
 
@@ -63,7 +63,7 @@ python audit.py --mode docker --container my-mongo \
 python audit.py --mode kubectl --pod mongo-pod-abc123 --namespace mongodb
 ```
 
-### Direct mode (local mongosh)
+### Direct mode (local `mongosh` or legacy `mongo`)
 
 ```bash
 python audit.py --mode direct --host localhost --port 27017 \
@@ -220,6 +220,14 @@ mongo-stig-audit/
 ```
 
 ---
+
+## Supported version note
+
+The runner now attempts to detect and use either:
+- `mongo` for older MongoDB images / environments
+- `mongosh` for newer MongoDB images / environments
+
+Public release should remain blocked until this support is re-validated across the planned version matrix (4.x / 5.x / 6.x / current latest).
 
 ## Contributing
 

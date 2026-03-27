@@ -1,0 +1,19 @@
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local data cache
+data/
+
+# Generated audit outputs
+output/*.json
+output/*.sarif
+output/*.csv
+output/*.zip
+/test-*.json
+/test-*.sarif
+/test-*.csv
+
+# Test artifacts
+test/__pycache__/

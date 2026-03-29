@@ -17,3 +17,6 @@ output/*.zip
 
 # Test artifacts
 test/__pycache__/
+
+# TLS test certs (private key material — do not commit)
+output/tls/

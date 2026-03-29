@@ -77,6 +77,12 @@ python audit.py --mode docker --container my-mongo \
   --username admin --password secret --tls
 ```
 
+> **TLS note:** `--tls` adds `?tls=true` to the connection URI and relies on
+> mongosh validating the server certificate against the container's system trust
+> store. For self-signed or private CA certificates, install the CA into the
+> container first (`update-ca-certificates`) before running the audit. Passwords
+> containing special characters (`@`, `#`, `!`, etc.) are handled automatically.
+
 ### All output formats
 
 ```bash

@@ -13,6 +13,7 @@ import json
 import re
 import shlex
 import subprocess
+from urllib.parse import quote_plus
 from dataclasses import dataclass, field
 from typing import Optional
 
@@ -37,7 +38,7 @@ class MongoRunner:
     def _connection_string(self) -> str:
         """Build a MongoDB connection string."""
         if self.username and self.password:
-            creds = f"{self.username}:{self.password}@"
+            creds = f"{quote_plus(self.username)}:{quote_plus(self.password)}@"
         else:
             creds = ""
         host = self.host
@@ -146,13 +147,21 @@ class MongoRunner:
         res = self.mongosh_eval("admin", script)
         if res.returncode != 0:
             return None
+        stdout = res.stdout.strip()
+        # Try parsing full stdout first (handles multi-line pretty-printed JSON from mongosh)
         try:
-            # mongosh --json=relaxed outputs JSON; strip any warning lines
-            lines = [l for l in res.stdout.splitlines() if l.strip().startswith("{") or l.strip().startswith("[")]
-            text = "\n".join(lines) or res.stdout.strip()
-            return json.loads(text)
+            return json.loads(stdout)
         except (json.JSONDecodeError, ValueError):
-            return {"_raw": res.stdout.strip(), "_returncode": res.returncode}
+            pass
+        # Fall back: strip non-JSON warning lines then retry (handles mixed warning+JSON output)
+        try:
+            lines = [l for l in res.stdout.splitlines() if l.strip().startswith("{") or l.strip().startswith("[")]
+            text = "\n".join(lines)
+            if text:
+                return json.loads(text)
+        except (json.JSONDecodeError, ValueError):
+            pass
+        return {"_raw": stdout, "_returncode": res.returncode}
 
     def get_cmd_line_opts(self) -> dict:
         """Return parsed getCmdLineOpts result."""

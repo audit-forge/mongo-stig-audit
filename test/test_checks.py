@@ -910,6 +910,12 @@ class MongoRunnerConnectionStringTests(unittest.TestCase):
         self.assertIn("?tls=true", cs)
         self.assertFalse(cs.startswith("mongodb+srv"), "Must not use +srv with explicit host:port")
 
+    def test_special_chars_in_password_are_url_encoded(self):
+        r = self._runner(username="admin", password="P@ss#W0rd!")
+        cs = r._connection_string()
+        self.assertNotIn("P@ss#W0rd!", cs, "Raw special-char password must be URL-encoded in URI")
+        self.assertIn("P%40ss%23W0rd%21", cs, "@ # ! must be percent-encoded")
+
 
 if __name__ == "__main__":
     unittest.main()

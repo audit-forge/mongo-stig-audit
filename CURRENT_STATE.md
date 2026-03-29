@@ -1,6 +1,6 @@
 # Mongo Current State
 
-Last updated: 2026-03-29
+Last updated: 2026-03-29 (kubectl live validation added)
 
 ## Status
 
@@ -50,17 +50,38 @@ Remaining FAILs are legitimate defaults (not hardened):
 
 Evidence bundle: `output/v8_hardened_tls_bundle.zip`
 
-## kubectl Mode Assessment
+## Auth-Only Hardened Validation (2026-03-29)
 
-kubectl is not installed on this machine. kubectl mode code is unit-tested
-with fixture data (66→67 tests pass), but has not been exercised against a
-real pod.
+Container: mongo:latest (8.2.6) started with `--auth`
 
-**Assessment**: Not a v1.0 blocker. kubectl mode uses the same `mongosh_eval`
-infrastructure as docker mode (which is fully validated). The exec path
-substitutes `kubectl exec -n <ns> <pod> --` for `docker exec <container>`.
-The risk is in kubectl auth/RBAC setup by the caller, not in the audit logic
-itself. Document this as a known gap in release notes.
+Command: `python3 audit.py --mode docker --container mongo-hardened-auth
+--username specialadmin --password 'P@ss#W0rd!' --auth-db admin --skip-cve`
+
+Results: PASS 13 | FAIL 4 | WARN 9 | ERROR 0 | SKIP 3
+
+Auth checks that correctly resolved to PASS (vs baseline): MO-AUTH-001,
+MO-AUTH-002, MO-AUTH-004, MO-AUTH-005. TLS checks FAIL as expected (not
+configured). URL-encoding fix verified: special-char password (`P@ss#W0rd!`)
+connects correctly.
+
+## kubectl Mode Assessment (2026-03-29 — LIVE VALIDATED)
+
+kubectl mode has been exercised against a live pod in a local kind cluster
+(`kind-neep-smoke`, context `kind-neep-smoke`).
+
+**Test environment:** kind cluster, pod `mongo-kube-audit` (mongo:latest,
+no auth, no TLS), namespace `default`.
+
+Command: `python3 audit.py --mode kubectl --pod mongo-kube-audit
+--namespace default --skip-cve`
+
+Results: PASS 8 | FAIL 7 | WARN 11 | ERROR 0 | SKIP 3 (matches docker
+baseline — same unconfigured MongoDB defaults). Connected: True.
+
+**Assessment**: kubectl mode is fully validated end-to-end against a live
+pod. All checks execute correctly. The exec path `kubectl exec -n <ns>
+<pod> --` works identically to `docker exec <container>`. Known limitation:
+caller must have `kubectl exec` RBAC permissions on the target pod.
 
 ## Bugs Fixed Overnight (2026-03-29)
 
@@ -118,9 +139,9 @@ password before embedding in URI.
    expose a `--tls-ca-file` parameter. Users with proper CA-signed certs (or
    enterprise CAs in system trust) are unaffected.
 
-2. **kubectl mode not exercised against a live pod.** Unit-tested only.
-   Functionally equivalent to docker mode; requires caller to have `kubectl exec`
-   RBAC permissions on the target pod.
+2. **kubectl mode validated against live pod (2026-03-29).** Exercised against
+   `mongo:latest` pod in a local kind cluster. Produces correct results. Requires
+   caller to have `kubectl exec` RBAC permissions on the target pod.
 
 3. **MongoDB Enterprise-only features always WARN.** Audit logging
    (`MO-LOG-001`) and native encryption at rest (`MO-ENC-005`) require

@@ -2,11 +2,12 @@
 """Runner helpers for mongo-stig-audit.
 
 Supports three execution modes:
-  docker  — executes mongosh via `docker exec`
-  kubectl — executes mongosh via `kubectl exec`
-  direct  — executes mongosh directly on the local host
+  docker  — executes the MongoDB shell via `docker exec`
+  kubectl — executes the MongoDB shell via `kubectl exec`
+  direct  — executes the MongoDB shell directly on the local host
 
-Uses mongosh (MongoDB Shell) for all database queries.
+Auto-detects the available shell: `mongosh` (MongoDB 6.0+) or legacy
+`mongo` (MongoDB <6.0). Falls back to `mongosh` if detection fails.
 """
 import json
 import re
@@ -39,10 +40,10 @@ class MongoRunner:
             creds = f"{self.username}:{self.password}@"
         else:
             creds = ""
-        scheme = "mongodb+srv" if self.tls else "mongodb"
         host = self.host
         port = f":{self.port}" if self.port else ""
-        return f"{scheme}://{creds}{host}{port}/{self.auth_db}"
+        query = "?tls=true" if self.tls else ""
+        return f"mongodb://{creds}{host}{port}/{self.auth_db}{query}"
 
     def exec(self, command: list[str]) -> subprocess.CompletedProcess:
         if self.verbose:

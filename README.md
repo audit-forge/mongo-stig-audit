@@ -6,7 +6,7 @@
 
 **Draft MongoDB container security audit tool for regulated environments.**
 
-Performs 25+ automated security checks against MongoDB instances running in Docker containers, Kubernetes pods, or directly on a host. Maps findings to CIS MongoDB Container Benchmark v1.0, NIST SP 800-53, NIST SP 800-171, CMMC 2.0, and MITRE ATT&CK/D3FEND.
+Performs 30 automated security checks against MongoDB instances running in Docker containers, Kubernetes pods, or directly on a host. Maps findings to CIS MongoDB Container Benchmark v1.0, NIST SP 800-53, NIST SP 800-171, CMMC 2.0, and MITRE ATT&CK/D3FEND.
 
 > **Disclaimer:** This is a community tool implementing a community-created benchmark. It is not an official CIS publication or MongoDB Inc. product. Results should be reviewed by a qualified security professional before use in compliance reporting.
 
@@ -14,7 +14,7 @@ Performs 25+ automated security checks against MongoDB instances running in Dock
 
 ## What It Does
 
-- Runs 25+ security checks across 7 categories (Authentication, Encryption, Network, Authorization, Logging, Container, Version)
+- Runs 30 security checks across 7 categories (Authentication, Encryption, Network, Authorization, Logging, Container, Version)
 - Connects to MongoDB via `mongosh` or legacy `mongo` shell depending on what the target runtime provides (docker exec, kubectl exec, or direct)
 - Collects evidence from `getCmdLineOpts`, `getUsers`, `getRoles`, and container runtime inspection
 - Scans for known CVEs via NVD API v2 and CISA Known Exploited Vulnerabilities (KEV) catalog
@@ -213,8 +213,12 @@ mongo-stig-audit/
 ├── benchmarks/
 │   └── CIS_MongoDB_Container_Benchmark_v1.0.md
 ├── docs/
+│   ├── METHODOLOGY.md
+│   ├── ASSESSOR_GUIDE.md
+│   ├── EVIDENCE_MODEL.md
 │   ├── RUN_BENCHMARK.md
-│   └── CVE_SCANNING.md
+│   ├── CVE_SCANNING.md
+│   └── WIZ_SETUP.md
 └── test/
     └── test_checks.py
 ```

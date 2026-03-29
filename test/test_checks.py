@@ -9,6 +9,7 @@ Tests cover:
   - CVE scanner cve_to_check_result()
   - Container checker (docker/kubectl/direct modes)
   - Output modules (SARIF, bundle)
+  - MongoRunner connection string builder
 """
 import io
 import json
@@ -852,6 +853,62 @@ class BundleOutputTests(unittest.TestCase):
             self.assertIn("manifest.json", names)
             self.assertIn("results.sarif", names)
             self.assertIn("snapshot.json", names)
+
+
+# ---------------------------------------------------------------------------
+# MongoRunner connection string tests
+# ---------------------------------------------------------------------------
+
+class MongoRunnerConnectionStringTests(unittest.TestCase):
+    """Tests for MongoRunner._connection_string() — pure logic, no I/O."""
+
+    def _runner(self, **kwargs):
+        from runner import MongoRunner
+        defaults = dict(mode="direct", host="127.0.0.1", port=27017, auth_db="admin", tls=False)
+        defaults.update(kwargs)
+        return MongoRunner(**defaults)
+
+    def test_no_tls_uses_mongodb_scheme(self):
+        r = self._runner(tls=False)
+        cs = r._connection_string()
+        self.assertTrue(cs.startswith("mongodb://"), f"Expected mongodb:// scheme, got: {cs}")
+        self.assertNotIn("mongodb+srv", cs)
+        self.assertNotIn("?tls=true", cs)
+
+    def test_tls_uses_query_param_not_srv(self):
+        r = self._runner(tls=True)
+        cs = r._connection_string()
+        self.assertTrue(cs.startswith("mongodb://"), f"Expected mongodb:// scheme, got: {cs}")
+        self.assertNotIn("mongodb+srv", cs, "TLS must not use mongodb+srv scheme")
+        self.assertIn("?tls=true", cs, "TLS must append ?tls=true query param")
+
+    def test_credentials_embedded(self):
+        r = self._runner(username="admin", password="s3cr3t")
+        cs = r._connection_string()
+        self.assertIn("admin:s3cr3t@", cs)
+
+    def test_no_credentials_omits_at_sign(self):
+        r = self._runner(username=None, password=None)
+        cs = r._connection_string()
+        self.assertNotIn("@", cs)
+
+    def test_host_and_port_present(self):
+        r = self._runner(host="10.0.0.5", port=27099)
+        cs = r._connection_string()
+        self.assertIn("10.0.0.5:27099", cs)
+
+    def test_auth_db_in_path(self):
+        r = self._runner(auth_db="mydb")
+        cs = r._connection_string()
+        self.assertIn("/mydb", cs)
+
+    def test_tls_and_credentials(self):
+        r = self._runner(tls=True, username="u", password="p", host="db.internal", port=27017)
+        cs = r._connection_string()
+        self.assertIn("u:p@", cs)
+        self.assertIn("db.internal:27017", cs)
+        self.assertIn("?tls=true", cs)
+        self.assertFalse(cs.startswith("mongodb+srv"), "Must not use +srv with explicit host:port")
 
 
 if __name__ == "__main__":

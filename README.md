@@ -1,7 +1,7 @@
 # mongo-stig-audit
 
 ![CI](https://github.com/audit-forge/mongo-stig-audit/actions/workflows/test.yml/badge.svg)
-![Python](https://img.shields.io/badge/python-3.9%2B-blue)
+![Python](https://img.shields.io/badge/python-3.10%2B-blue)
 ![License](https://img.shields.io/badge/license-Apache%202.0-green)
 
 **Draft MongoDB container security audit tool for regulated environments.**

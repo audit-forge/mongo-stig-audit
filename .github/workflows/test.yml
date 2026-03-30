@@ -35,6 +35,10 @@ jobs:
           python -m py_compile output/__init__.py output/report.py
           python -m py_compile output/sarif.py output/bundle.py
 
+      - name: Install test dependencies
+        run: |
+          python -m pip install --upgrade pip pytest
+
       - name: Run tests
         run: |
           python -m pytest test/test_checks.py -v

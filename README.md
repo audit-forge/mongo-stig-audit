@@ -25,7 +25,7 @@ Performs 30 automated security checks against MongoDB instances running in Docke
 
 ## Requirements
 
-- Python 3.9+
+- Python 3.10+
 - `mongosh` or legacy `mongo` shell installed in the container or on the host
 - Docker (for `--mode docker`) or kubectl (for `--mode kubectl`)
 - No Python package dependencies — uses standard library only

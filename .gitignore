@@ -11,6 +11,7 @@ output/*.json
 output/*.sarif
 output/*.csv
 output/*.zip
+output/run-*/
 /test-*.json
 /test-*.sarif
 /test-*.csv

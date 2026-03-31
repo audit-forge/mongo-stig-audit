@@ -4,7 +4,7 @@
 ![Python](https://img.shields.io/badge/python-3.10%2B-blue)
 ![License](https://img.shields.io/badge/license-Apache%202.0-green)
 
-**Draft MongoDB container security audit tool for regulated environments.**
+**MongoDB container security audit tool for regulated environments.**
 
 Performs 30 automated security checks against MongoDB instances running in Docker containers, Kubernetes pods, or directly on a host. Maps findings to CIS MongoDB Container Benchmark v1.0, NIST SP 800-53, NIST SP 800-171, CMMC 2.0, and MITRE ATT&CK/D3FEND.
 

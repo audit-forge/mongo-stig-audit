@@ -23,7 +23,7 @@ cd mongo-stig-audit
 python -m pytest test/ -v
 ```
 
-No dependencies beyond Python 3.9+ standard library.
+No dependencies beyond Python 3.10+ standard library.
 
 ---
 

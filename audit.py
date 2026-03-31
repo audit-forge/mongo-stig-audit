@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""mongo-stig-audit — draft MongoDB container security audit tool."""
+"""mongo-stig-audit — MongoDB container security audit tool."""
 import argparse
 import csv
 import io
@@ -18,12 +18,12 @@ from output import report
 from output.sarif import write_sarif
 from output.bundle import write_bundle
 
-TOOL_VERSION = "0.1.0-draft"
+TOOL_VERSION = "1.0.0"
 SCHEMA_VERSION = "2026-03-19"
 
 
 def parse_args():
-    p = argparse.ArgumentParser(description="Draft MongoDB CIS-style container audit")
+    p = argparse.ArgumentParser(description="MongoDB CIS-style container audit")
     p.add_argument("--mode", choices=["docker", "kubectl", "direct"], default="docker")
     p.add_argument("--container")
     p.add_argument("--pod")

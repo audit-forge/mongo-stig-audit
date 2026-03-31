@@ -231,13 +231,14 @@ mongo-stig-audit/
 
 ---
 
-## Supported version note
+## Supported versions
 
-The runner now attempts to detect and use either:
-- `mongo` for older MongoDB images / environments
-- `mongosh` for newer MongoDB images / environments
+The runner detects and uses either:
+- `mongo` for MongoDB 4.x images / environments
+- `mongosh` for MongoDB 5.x+ images / environments
 
-Public release should remain blocked until this support is re-validated across the planned version matrix (4.x / 5.x / 6.x / current latest).
+Validated against the full version matrix (4.0.0, 5.0.32, 6.0.27, 8.2.x) on 2026-03-29.
+Shell auto-detection works correctly across all supported versions.
 
 ## Contributing
 

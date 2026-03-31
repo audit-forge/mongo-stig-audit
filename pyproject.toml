@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "mongo-stig-audit"
-version = "0.1.0"
+version = "1.0.0"
 description = "MongoDB container security audit tool for regulated environments"
 readme = "README.md"
 license = { file = "LICENSE" }
@@ -21,7 +21,7 @@ keywords = [
     "container-security",
 ]
 classifiers = [
-    "Development Status :: 3 - Alpha",
+    "Development Status :: 5 - Production/Stable",
     "Environment :: Console",
     "Intended Audience :: System Administrators",
     "Intended Audience :: Information Technology",
